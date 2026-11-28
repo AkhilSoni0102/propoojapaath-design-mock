@@ -163,7 +163,14 @@ export function Submit({ state, setState: go }: ScreenProps) {
             </li>
           ))}
         </ul>
-        {!ready && <p className="verify-privacy"><Icon name="info" size={20} />{t("verify.sub.need")}</p>}
+        {/* a recitation left for later is named here, with the way to do it now */}
+        {!recited && (
+          <div className="k-card is-waiting verify-missing">
+            <p className="verify-privacy"><Icon name="mic" size={20} />{t("verify.later.missing")}</p>
+            <Button variant="primary" block icon="mic" label={t("verify.later.reciteNow")} onClick={() => goScreen("recite")} />
+          </div>
+        )}
+        {!ready && recited && <p className="verify-privacy"><Icon name="info" size={20} />{t("verify.sub.need")}</p>}
       </StepShell>
     </div>
   );

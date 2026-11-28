@@ -450,7 +450,10 @@ button.k-row { cursor: pointer; }
 .k-menu__list { position: absolute; top: calc(100% + 8px); right: 0; z-index: 20; display: grid; min-width: 240px; padding: 8px; border: var(--border) solid var(--line); border-radius: var(--r-card); background: var(--surface); box-shadow: var(--shadow-menu); animation: k-in 0.25s var(--ease) both; }
 .k-menu__head { display: grid; padding: 8px 12px 10px; margin-bottom: 6px; border-bottom: 1px solid var(--line); }
 .k-menu__head small { color: var(--muted); font-size: var(--fs-min); }
-.k-menu__list button { display: flex; align-items: center; gap: 10px; min-height: var(--touch); padding: 8px 12px; border: 0; border-radius: 10px; background: none; color: var(--ink); text-align: left; cursor: pointer; }
+.k-menu__item { display: grid; }
+.k-menu__line { margin: 6px 4px; border: 0; border-top: 1px solid var(--line); }
+.k-menu__head small { white-space: nowrap; }
+.k-menu__list button { width: 100%; display: flex; align-items: center; gap: 10px; min-height: var(--touch); padding: 8px 12px; border: 0; border-radius: 10px; background: none; color: var(--ink); text-align: left; cursor: pointer; }
 @media (hover: hover) { .k-menu__list button:hover { background: var(--gold-soft); } }
 
 /* ================= top bar and bottom tabs ================= */

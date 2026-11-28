@@ -1,13 +1,20 @@
-// The one logo that travels (decisions: "the one logo that travels into the top bar"), ported from
-// the mock's .po__fly. When the reveal ends, a still copy of the open lotus is lifted out of the
-// page, the next screen is shown, and the copy flies to that screen's logo slot ([data-logo-slot],
-// or the top bar logo on Home) and shrinks into it. The real logo there stays hidden until the
-// copy lands, so there is only ever one logo on screen.
+// The one logo that travels (decisions: "the one logo that travels into the top bar"), the same
+// approach as the website's travel.ts, done the simple way because the mock is one page. A still
+// copy of the leaving screen's logo is lifted out of the page, the next screen is shown, and the
+// copy moves (transform only: 0.95 s, var(--ease-travel) = cubic-bezier(0.6, 0, 0.2, 1)) into that
+// screen's logo slot ([data-logo-slot], or the small top-bar logo on Home) and shrinks or grows
+// into it. The real logo there stays hidden only until the copy lands, so there is only ever one
+// logo on screen; the incoming screen fades in by opacity only meanwhile.
+// Used by: the reveal (to the language list or Home), the language list (to the welcome rings),
+// the last welcome slide (to sign-in) and an accepted code (to Home's top bar).
+// Only from a tap on the screen itself: a screen picked in the mock bar just shows (no flight).
 // Reduced motion or settle(): no copy, no timer, the next screen just shows.
-// Plain DOM on purpose: the copy must outlive the reveal screen, which React unmounts.
+// Whatever goes wrong, a safety timer removes the copy and shows the logo again.
 import { getState } from "../../mock/store";
 
 const SLOTS = "[data-logo-slot], .k-top__logo";
+const LOOK_MS = 1000;   // how long to look for the next screen's slot
+const SAFETY_MS = 1500; // the flight is 950 ms: the copy never outlives this
 
 function reduced(): boolean {
   if (getState().settled) return true;
@@ -23,6 +30,9 @@ export function travelLogo(sourceSelector: string, navigate: () => void): void {
   ghost.className = "start-fly";
   ghost.setAttribute("aria-hidden", "true");
   const copy = src.cloneNode(true) as HTMLElement;
+  copy.removeAttribute("data-logo-slot");
+  copy.classList.remove("start-awaiting");
+  for (const el of copy.querySelectorAll("[data-logo-slot]")) el.removeAttribute("data-logo-slot");
   copy.style.setProperty("--lr-size", `${from.width}px`);
   ghost.append(copy);
   ghost.style.left = `${from.left}px`;
@@ -30,8 +40,9 @@ export function travelLogo(sourceSelector: string, navigate: () => void): void {
   ghost.style.width = `${from.width}px`;
   ghost.style.height = `${from.height}px`;
   document.body.append(ghost);
-  // the next screen's words wait until the logo has landed, so the flight never crosses them
-  document.documentElement.classList.add("start-landing");
+  const html = document.documentElement;
+  // the next screen's words wait until the logo has landed, and the screen fades in by opacity only
+  html.classList.add("start-landing");
 
   navigate();
 
@@ -40,15 +51,21 @@ export function travelLogo(sourceSelector: string, navigate: () => void): void {
   const end = () => {
     if (ended) return;
     ended = true;
+    window.clearTimeout(safety);
     target?.classList.remove("start-awaiting");
-    document.documentElement.classList.remove("start-landing");
+    // the screens that faded in rest as they are: taking the class away must not start their usual entry again
+    for (const el of document.querySelectorAll<HTMLElement>(".k-enter, .start-enter")) el.style.animation = "none";
+    html.classList.remove("start-landing");
     ghost.remove();
   };
+  const safety = window.setTimeout(end, SAFETY_MS + LOOK_MS);
 
-  // Two frames: React has painted the next screen, so its slot can be measured.
-  requestAnimationFrame(() => requestAnimationFrame(() => {
-    target = Array.from(document.querySelectorAll(SLOTS)).find((el) => el.getBoundingClientRect().width > 0);
+  const started = performance.now();
+  const look = () => {
+    if (ended) return;
+    target = Array.from(document.querySelectorAll(SLOTS)).find((el) => !ghost.contains(el) && el.getBoundingClientRect().width > 0);
     if (!target) {
+      if (performance.now() - started < LOOK_MS) { requestAnimationFrame(look); return; }
       ghost.classList.add("is-gone");
       window.setTimeout(end, 400);
       return;
@@ -61,6 +78,8 @@ export function travelLogo(sourceSelector: string, navigate: () => void): void {
     if (scale < 0.4) ghost.classList.add("is-small");
     ghost.style.transform = `translate(${dx}px, ${dy}px) scale(${scale})`;
     ghost.addEventListener("transitionend", (e) => { if (e.propertyName === "transform") end(); });
-    window.setTimeout(end, 1400); // safety: never leave the copy behind
-  }));
+    window.setTimeout(end, SAFETY_MS);
+  };
+  // two frames: the next screen has been painted, so its slot can be measured
+  requestAnimationFrame(() => requestAnimationFrame(look));
 }

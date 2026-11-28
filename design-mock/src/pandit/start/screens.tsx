@@ -3,10 +3,10 @@
 // words, at most one short line, and one gold button for the next step.
 // Flow: reveal -> (first open) language -> welcome -> sign-in -> code -> google-link -> consent -> step 1.
 // Google first ("Sign in with Google") -> google-link (linked) -> sign-in -> code -> consent.
-import { useEffect, useState, type CSSProperties, type ReactNode } from "react";
+import { useEffect, useMemo, useState, type CSSProperties, type ReactNode } from "react";
 import type { ScreenProps } from "../../mock/registry";
 import {
-  Button, GlobeButton, GlowLogo, Icon, IconButton, Input, LanguageList, LogoReveal, OtpBoxes,
+  AppearanceButton, Button, GlobeButton, GlowLogo, Icon, IconButton, Input, LanguageList, LogoReveal, OtpBoxes,
   Sheet, SpeakerButton, Turning, useMotionTimer, AppleButton, type IconName,
 } from "../../kit";
 import { useT } from "../../i18n";
@@ -44,19 +44,26 @@ function Slot({ size, pulse = false, sparkles = false }: { size: number; pulse?:
   return <span className="start-slot" data-logo-slot=""><GlowLogo size={size} pulse={pulse} sparkles={sparkles} /></span>;
 }
 
-/** The bar on the sign-in screens: Back (or the logo), the name, and the language globe. */
-function StartTop({ onBack, globe = true }: { onBack?: () => void; globe?: boolean }) {
+/** The bar on the sign-in screens: Back (or the logo), the name, and the language globe.
+ *  The welcome slides (`welcome`): no small logo (the big one is in the rings), the globe opens the
+ *  language list, and the sun or moon sits beside it. */
+function StartTop({ onBack, globe = true, welcome = false }: { onBack?: () => void; globe?: boolean; welcome?: boolean }) {
   const t = useT();
   const s = useMock();
   const setLang = (c: string) => setState({ lang: c });
   // system Back (Android key, iOS edge swipe, Escape) does what the on-screen Back does
   useSystemBack(onBack ? () => onBack() : null);
   return (
-    <header className="start-top">
-      {onBack ? <IconButton icon="back" label={t("kit.back")} onClick={onBack} variant="outline" /> : <GlowLogo size={34} />}
+    <header className={`start-top${welcome ? " is-welcome" : ""}`}>
+      {onBack ? <IconButton icon="back" label={t("kit.back")} onClick={onBack} variant="outline" /> : welcome ? null : <GlowLogo size={34} />}
       <span className="start-top__name">{t("kit.brand")}</span>
       <span className="k-grow" />
-      {globe && (
+      {welcome ? (
+        <>
+          <IconButton icon="globe" label={t("kit.language")} onClick={() => go("language")} />
+          <AppearanceButton />
+        </>
+      ) : globe && (
         <>
           <span className="k-narrow"><GlobeButton value={s.lang} onChange={setLang} /></span>
           <span className="k-wide"><GlobeButton value={s.lang} onChange={setLang} showName /></span>
@@ -147,7 +154,7 @@ export function Language({ state, setState: setScreen }: ScreenProps) {
         <LanguageList value={s.lang} onChange={(c) => { setState({ lang: c }); setScreen("chosen"); }} />
       </div>
       <div className="start-stick">
-        <Button variant="primary" block className={chosen ? "start-glow" : ""} label={t("start.lang.continue")} iconEnd="forward" onClick={() => go("welcome")} />
+        <Button variant="primary" block className={chosen ? "start-glow" : ""} label={t("start.lang.continue")} iconEnd="forward" onClick={() => travelLogo(".start-lang [data-logo-slot]", () => go("welcome"))} />
       </div>
     </Page>
   );
@@ -155,20 +162,44 @@ export function Language({ state, setState: setScreen }: ScreenProps) {
 
 // ---------- welcome ----------
 
-/** ONE welcome screen: the turning mandala around the logo, a few words, "Get started". */
-export function Welcome() {
+const SLIDES = ["slide-1", "slide-2", "slide-3"] as const;
+
+/**
+ * Three welcome slides on one screen (the states slide-1..3, so the mock bar can pick each). The
+ * turning mandala around the logo is drawn once and never moves (the words have fixed heights);
+ * only the title, the line and the button's words change, with a short fade. Three dots (the
+ * current one a longer gold pill), one gold button: Next, Next, Get started, where the logo flies
+ * on into sign-in. Back in the bar on the second and third.
+ */
+export function Welcome({ state, setState: setScreen }: ScreenProps) {
   const t = useT();
+  const at = Math.max(0, SLIDES.indexOf(state as (typeof SLIDES)[number]));
+  const last = at === SLIDES.length - 1;
+  const n = at + 1;
+  // drawn once: a change of slide never touches the rings or the logo in them
+  const art = useMemo(() => <Turning size="min(236px, 62cqw)"><Slot size={104} sparkles /></Turning>, []);
+  const start = () => travelLogo(".start-welcome [data-logo-slot]", () => go("sign-in"));
   return (
-    <Page top={<StartTop />} className="start-welcome">
-      {/* on the reveal's warm radial surface: the block in the middle, Get started in the thumb zone */}
+    <Page top={<StartTop welcome onBack={at > 0 ? () => setScreen(SLIDES[at - 1]) : undefined} />} className="start-welcome">
+      {/* on the reveal's warm radial surface: the block in the middle, the button in the thumb zone */}
       <div className="start-welcome__mid">
-        <div className="start-hero start-hero--mandala">
-          <Turning size="min(236px, 62cqw)"><Slot size={104} sparkles /></Turning>
+        <div className="start-hero start-hero--mandala">{art}</div>
+        <div aria-live="polite">
+          <div className="start-slide" key={state}>
+            <Head title={t(`start.welcome.s${n}.title`)} line={t(`start.welcome.s${n}.line`)} />
+          </div>
         </div>
-        <Head title={t("start.welcome.title")} line={t("start.welcome.line")} />
+        <div className="start-dots">
+          {SLIDES.map((x, i) => (
+            <button key={x} type="button" className="start-dot" aria-label={t("start.welcome.dot", { n: i + 1, total: SLIDES.length })}
+              aria-current={i === at ? "step" : undefined} onClick={() => setScreen(x)}><i /></button>
+          ))}
+        </div>
       </div>
       <div className="start-actions start-welcome__go">
-        <Button variant="primary" block label={t("start.welcome.cta")} iconEnd="forward" onClick={() => go("sign-in")} />
+        <Button variant="primary" block label={last ? t("start.welcome.cta") : t("start.welcome.next")}
+          labels={[t("start.welcome.next"), t("start.welcome.cta")]} iconEnd="forward"
+          onClick={() => (last ? start() : setScreen(SLIDES[at + 1]))} />
       </div>
     </Page>
   );
@@ -199,7 +230,8 @@ export function SignIn({ state, setState: setScreen }: ScreenProps) {
   };
 
   return (
-    <Page top={<StartTop onBack={() => go("welcome")} />}>
+    // no Back: the welcome slides are behind him once he is here (the code screen keeps its way back)
+    <Page top={<StartTop />}>
       <div className="start-hero"><Slot size={92} sparkles /></div>
       <Head title={t("start.signin.title")} line={t("start.signin.line")} />
       <form className="start-form" noValidate onSubmit={(e) => { e.preventDefault(); if (!sending) send(); }}>
@@ -294,6 +326,11 @@ export function Code({ state, setState: setScreen }: ScreenProps) {
   const verify = () => {
     if (value.length < 6) { setNote(t("start.code.incomplete")); return; }
     if (state === "error" && value === WRONG_CODE) return;
+    // A pandit who already has a profile (any Home scenario but "new"), e.g. after Sign out: the code
+    // is accepted and the logo flies on into the small logo at the top left of Home. A new pandit
+    // goes on through the optional Google step and consent to step 1 (no logo there to land in).
+    const st = getState();
+    if (st.application !== "draft" || st.flowIndex > 0) { travelLogo(".start-page [data-logo-slot]", () => go("home")); return; }
     go(googleFirst() ? "consent" : "google-link");
   };
 

@@ -333,3 +333,75 @@
 .app-howto__pic { position: relative; display: grid; place-items: center; width: 60px; height: 60px; border-radius: 50%; background: var(--gold-soft); color: var(--ink); }
 .app-howto__pic b { position: absolute; left: -4px; top: -4px; display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--gold); color: var(--on-gold); font-size: var(--fs-min); line-height: 1; }
 @container app (min-width: 760px) { .app-bare__task .app-howto { margin-left: 0; max-width: 380px; } }
+
+/* ---------- Home as the website draws it now (app-h-*; apps/web/ui/screens/home.module.css) ----------
+   The maroon card and the benefit cards are the fixed maroon feature surface (light text in both themes). */
+.app-h { display: grid; gap: 20px; align-content: start; max-width: 1000px; margin-inline: auto; }
+.app-h-intro { display: grid; gap: 6px; align-content: center; min-width: 0; }
+.app-h-hello { display: inline-flex; align-items: center; flex-wrap: wrap; gap: 8px; color: var(--muted); font-size: var(--fs-lead); overflow-wrap: anywhere; }
+.app-h-headline { font-family: var(--font-display); font-weight: 400; font-size: var(--fs-headline); line-height: var(--lh-title); overflow-wrap: break-word; text-wrap: balance; }
+.app-h-lead { display: none; color: var(--muted); font-size: var(--fs-body); line-height: var(--lh-body); }
+.app-h-tick { flex: none; display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: var(--done); color: var(--surface); }
+.app-h-tick.is-small { width: 20px; height: 20px; }
+
+.app-h-banner { display: grid; gap: 14px; min-width: 0; padding: 20px; border: var(--border) solid transparent; border-radius: var(--r-banner); background: var(--surface-maroon); color: var(--maroon-ink); }
+.app-h-banner.is-verified { border-color: var(--maroon-gold); box-shadow: var(--verified-glow); }
+.app-h-banner__top { display: flex; align-items: flex-start; justify-content: space-between; flex-wrap: wrap; gap: 8px 12px; }
+.app-h-banner__title { min-width: 0; padding-top: 8px; color: var(--maroon-ink); font-family: var(--font-display); font-weight: 400; font-size: var(--fs-card-title); line-height: 1.2; }
+.app-h-badge { display: inline-flex; align-items: center; gap: 6px; min-height: var(--touch); margin-left: auto; padding: 6px 14px; border: var(--border) solid var(--maroon-line); border-radius: var(--r-pill); background: none; color: var(--maroon-ink); font: inherit; font-size: 15px; font-weight: 600; line-height: 1.2; cursor: pointer; }
+.app-h-badge > span[aria-hidden] { font-size: 20px; line-height: 1; }
+.app-h-badge.is-waiting { border-color: var(--maroon-gold); }
+.app-h-badge.is-good { border-color: var(--maroon-done); color: var(--maroon-done); }
+.app-h-badge.is-attention { border-color: var(--maroon-error); color: var(--maroon-error); }
+@media (hover: hover) { .app-h-badge:hover { background: var(--maroon-hover); } }
+.app-h-badge:focus-visible { outline: 2px solid var(--maroon-gold); outline-offset: 2px; }
+.app-h-rider { position: relative; display: grid; align-items: center; height: 40px; padding-inline: 17px; }
+.app-h-rider__track { display: block; height: 8px; border-radius: var(--r-pill); background: var(--maroon-track); overflow: hidden; }
+.app-h-rider__track > span { display: block; width: calc(var(--v) * 100%); height: 100%; border-radius: inherit; background: var(--grad-progress); transition: width 0.9s var(--ease); }
+.app-h-rider__logo { position: absolute; top: 50%; left: calc(17px + var(--v) * (100% - 34px)); display: grid; transform: translate(-50%, -50%); transition: left 0.9s var(--ease); }
+.app-h-guide { color: var(--maroon-ink); font-family: var(--font-display); font-size: var(--fs-banner-title); line-height: 1.25; overflow-wrap: break-word; }
+.app-h-time { color: var(--maroon-muted); font-family: var(--font-body); font-size: var(--fs-small); white-space: nowrap; }
+.app-h-sub { margin-top: -6px; color: var(--maroon-muted); font-size: var(--fs-small); }
+.app-h-banner__btn { margin-top: 2px; }
+
+.app-h-notice { display: grid; gap: 10px; min-width: 0; overflow-wrap: anywhere; }
+.app-h-notice__title { font-family: var(--font-display); font-weight: 400; font-size: var(--fs-card-title); line-height: 1.2; }
+.app-h-line { display: flex; align-items: flex-start; gap: 8px; font-size: var(--fs-body); }
+.app-h-line svg { flex: none; margin-top: 2px; color: var(--error); }
+.app-h-fix { display: flex; align-items: center; gap: 10px; min-height: var(--touch); padding: 8px 12px; border: var(--border) solid var(--line); border-radius: var(--r-tile); background: var(--surface); color: var(--ink); font: inherit; font-weight: 600; text-align: left; cursor: pointer; }
+.app-h-fix > span { flex: 1; min-width: 0; }
+.app-h-fix svg { flex: none; color: var(--gold-text); }
+
+.app-h-sec { display: grid; gap: 12px; min-width: 0; }
+.app-h-h2 { font-family: var(--font-display); font-weight: 400; font-size: var(--fs-card-title); line-height: 1.2; }
+.app-h-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 0; padding: 0; list-style: none; }
+.app-h-actions > li { display: grid; }
+.app-h-action { display: grid; align-content: start; justify-items: start; gap: 6px; min-height: var(--touch); padding: 16px 14px; border: var(--border) solid var(--line); border-radius: var(--r-card); background: var(--surface); color: var(--ink); font: inherit; text-align: left; overflow-wrap: break-word; cursor: pointer; }
+@media (hover: hover) { .app-h-action:hover { border-color: var(--gold); } }
+.app-h-action:focus-visible { outline: none; border-color: var(--gold); box-shadow: 0 0 0 3px var(--gold-ring); }
+.app-h-action__icon { display: grid; place-items: center; width: 46px; height: 46px; margin-bottom: 4px; border-radius: 50%; background: var(--gold-soft); color: var(--gold-text); }
+.app-h-action__title { display: inline-flex; align-items: center; flex-wrap: wrap; gap: 6px; font-size: var(--fs-body); line-height: 1.25; }
+.app-h-action__line { color: var(--muted); font-size: var(--fs-min); line-height: 1.35; }
+
+/* what you get: a strip that swipes sideways on a phone */
+.app-h-benefits { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(230px, 78%); gap: 12px; margin: 0 calc(-1 * var(--gutter-r)) 0 calc(-1 * var(--gutter-l)); padding: 2px var(--gutter-r) 8px var(--gutter-l); list-style: none; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-padding-inline: var(--gutter-l) var(--gutter-r); scrollbar-width: thin; }
+.app-h-benefit { display: grid; align-content: start; gap: 8px; padding: 18px; border-radius: var(--r-card); background: var(--surface-maroon); color: var(--maroon-ink); scroll-snap-align: start; overflow-wrap: break-word; }
+.app-h-benefit__icon { display: grid; place-items: center; width: 46px; height: 46px; border: var(--border) solid var(--maroon-gold); border-radius: 50%; color: var(--maroon-gold); }
+.app-h-benefit__title { font-family: var(--font-display); font-weight: 400; font-size: 20px; line-height: 1.2; }
+.app-h-benefit__line { color: var(--maroon-muted); font-size: var(--fs-small); line-height: 1.4; }
+
+.app-h-how { display: grid; gap: 14px; margin: 0; padding: 0; list-style: none; }
+.app-h-step { display: flex; align-items: flex-start; gap: 14px; min-width: 0; }
+.app-h-step__no { flex: none; display: grid; place-items: center; width: 42px; height: 42px; border: 2px solid var(--gold); border-radius: 50%; color: var(--gold-text); font: 400 20px / 1 var(--font-display); }
+.app-h-step__text { display: grid; gap: 2px; min-width: 0; padding-top: 2px; overflow-wrap: break-word; }
+.app-h-step__text > span { color: var(--muted); font-size: var(--fs-small); line-height: 1.4; }
+
+@container app (min-width: 760px) {
+  .app-h { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px 40px; }
+  .app-h > :not(.app-h-intro):not(.app-h-banner) { grid-column: 1 / -1; }
+  .app-h-lead { display: block; margin-top: 6px; }
+  .app-h-banner { padding: 28px; }
+  .app-h-actions { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+  .app-h-benefits { grid-auto-flow: row; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin: 0; padding: 0; overflow: visible; }
+  .app-h-how { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+}

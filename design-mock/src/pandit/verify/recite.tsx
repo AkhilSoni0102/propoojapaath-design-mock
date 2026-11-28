@@ -179,7 +179,11 @@ export function Recite({ state, setState: go }: ScreenProps) {
   const line = (icon: Parameters<typeof Icon>[0]["name"], key: string) => <p className="verify-r__line"><Icon name={icon} size={22} />{t(key)}</p>;
   let slot: ReactNode = null;
   switch (state) {
-    case "ready": slot = line("mic", "verify.r.memory"); break;
+    // while signing up: "Do this later" goes on past the recitation (the last step then names it)
+    case "ready": slot = signup
+      ? <>{line("clock", "verify.later.reciteLine")}<Button variant="link" className="verify-r__later" label={t("verify.later")} onClick={() => nextAfter("recite")} /></>
+      : line("mic", "verify.r.memory");
+      break;
     case "countdown": slot = line("clock", "verify.r.ready"); break;
     case "recording":
       // the timer and a short simulated level bar (the phone hears him); static under reduced motion

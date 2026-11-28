@@ -10,7 +10,7 @@ import { RAMESH } from "../../data/pandits";
 import { FESTIVALS } from "../../data/festivals";
 import { APPLICATION, type PujaState, type Tone } from "../../data/status";
 import { ArtRing, LanguageRow, LinkRow, draftNext, firstStepOf, nextPuja, openRecite, priceOf, pujaName, reachedRecite, rupees, shownPujaState, useSectionStates } from "./shared";
-import { WeekGrid, type Week } from "../offer/parts";
+import { TimesEditor, SAMPLE_TIMES, type TimeSlot } from "../offer/parts";
 import "../offer/offer.css";
 import { SamplePortrait } from "../about/pictures";
 import "./app.css";
@@ -91,13 +91,11 @@ export function MyPujas(_: ScreenProps) {
 }
 
 // ---------------------------------------------------------------- Availability
-// Mon..Sun x morning / afternoon / evening: free mornings and evenings, afternoons at the weekend.
-const START_WEEK: Week = Array.from({ length: 7 }, (_, d) => [true, d >= 5, true]);
-
+// His exact times (the same editor as the sign-up step): the sample list.
 export function Availability({ state, setState: setScreen }: ScreenProps) {
   const t = useT();
   const s = useMock();
-  const [week, setWeek] = useState(START_WEEK);
+  const [slots, setSlots] = useState<TimeSlot[]>(SAMPLE_TIMES);
   const [fest, setFest] = useState<Record<string, boolean>>({ "makar-sankranti": true, "maha-shivaratri": false, holi: true, "ram-navami": true });
   const paused = state === "paused" || s.paused;
   const saved = state === "saved";
@@ -128,8 +126,8 @@ export function Availability({ state, setState: setScreen }: ScreenProps) {
       <div className="app-avail__cols">
         <section className="app-avail__sec" aria-labelledby="app-week-h">
           <h2 className="k-h2" id="app-week-h">{t("app.avail.week")}</h2>
-          {/* the same grid as the sign-up step (whole-column toggle, shape-coded cells) */}
-          <WeekGrid week={week} lang={s.lang} onChange={(w) => { setWeek(w); touch(); }} />
+          {/* the same times list as the sign-up step: every week on chosen days, or one day only */}
+          <TimesEditor slots={slots} lang={s.lang} onChange={(x) => { setSlots(x); touch(); }} />
         </section>
 
         <div className="app-avail__side">

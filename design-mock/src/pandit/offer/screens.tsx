@@ -1,6 +1,6 @@
 // Offer package (builder: offer). Sign-up steps 6-11, 13 and 14, all inside the StepShell.
 // Every screen: a picture or icon first, a title of a few words, at most one short line, one obvious next step.
-import type { ReactNode } from "react";
+import { useState, type ReactNode } from "react";
 import type { ScreenProps } from "../../mock/registry";
 import {
   StepShell, StepFooter, Button, Tile, Chips, Switch, Rows, Row, Notice, Empty, Input, Icon, IconButton,
@@ -14,8 +14,8 @@ import { FESTIVALS } from "../../data/festivals";
 import { flowStep } from "../../data/flow";
 import { stepNumber, TOTAL_STEPS, nextAfter, backFrom } from "../shared/flow";
 import {
-  useScreenPreset, scrollTop, HomeLockArt, AreaArt, FestivalArt, Label, PriceScale, Stepper, OnMark, WeekGrid,
-  MonthCalendar, AnswerPair, shortDate, type Week, type Leave,
+  useScreenPreset, scrollTop, HomeLockArt, AreaArt, FestivalArt, Label, PriceScale, Stepper,
+  MonthCalendar, AnswerPair, shortDate, TimesEditor, SAMPLE_TIMES, type TimeSlot, type Leave,
 } from "./parts";
 import "./offer.css";
 
@@ -290,23 +290,18 @@ export function ServiceAreas({ state, setState: setScreenState }: ScreenProps) {
 }
 
 // =============================================================================================
-// 9. Weekly availability
-const weekOf = (fn: (d: number, s: number) => boolean): Week => Array.from({ length: 7 }, (_, d) => [0, 1, 2].map((s) => fn(d, s)));
-const WEEK_DEFAULT = weekOf((_, s) => s !== 1);
-const WEEK_CHANGED = weekOf((d, s) => (s === 1 ? d === 1 || d === 3 : !(d === 6 && s === 2)));
-
+// 9. When are you free: exact times (every week on chosen days, or one day only)
+// "default" = nothing added yet (the empty list); "changed" = the sample times.
 export function Weekly({ state, setState: setScreenState }: ScreenProps) {
   const t = useT();
   const s = useMock();
-  const [week, setWeek] = useScreenPreset(state, (st) => (st === "changed" ? WEEK_CHANGED : WEEK_DEFAULT), setScreenState);
+  const [slots, setSlots] = useScreenPreset<TimeSlot[]>(state, (st) => (st === "changed" ? SAMPLE_TIMES : []), setScreenState);
+  const [err, setErr] = useState<string | undefined>();
+  const next = () => { if (!slots.length) { setErr(t("offer.times.needOne")); return; } nextAfter("weekly"); };
   return (
-    <StepShell sticky step={stepNumber("weekly")} total={TOTAL_STEPS} title={titleOf("weekly")} intro={t("offer.weekly.intro")}
-      onBack={() => backFrom("weekly")} footer={<StepFooter onNext={() => nextAfter("weekly")} />}>
-      <WeekGrid week={week} onChange={setWeek} lang={s.lang} />
-      <p className="offer-weekkey" aria-hidden="true">
-        <span><OnMark on />{t("offer.free")}</span>
-        <span><OnMark on={false} />{t("offer.notFree")}</span>
-      </p>
+    <StepShell sticky step={stepNumber("weekly")} total={TOTAL_STEPS} title={titleOf("weekly")} intro={t("offer.times.intro")}
+      onBack={() => backFrom("weekly")} footer={<StepFooter onNext={next} error={err} />}>
+      <TimesEditor slots={slots} lang={s.lang} onChange={(x) => { setSlots(x); setErr(undefined); }} />
     </StepShell>
   );
 }

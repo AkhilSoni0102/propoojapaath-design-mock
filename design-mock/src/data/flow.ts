@@ -30,7 +30,7 @@ export const SIGNUP_FLOW: FlowStep[] = [
   f("choose-pujas", "choose-pujas", "profile", "offer", 2, "pujas", "Pujas you perform", "आप कौन सी पूजाएँ करते हैं", "നിങ്ങൾ ചെയ്യുന്ന പൂജകൾ"),
   f("puja-details", "puja-details", "profile", "offer", 3, "pujas", "Price and time for each puja", "हर पूजा की दक्षिणा और समय", "ഓരോ പൂജയുടെയും ദക്ഷിണയും സമയവും"),
   f("service-areas", "service-areas", "profile", "offer", 2, "areas", "Where you travel", "आप कहाँ तक जाते हैं", "എവിടെ വരെ പോകും"),
-  f("weekly", "weekly", "profile", "offer", 1, "times", "When you are usually free", "आप आम तौर पर कब उपलब्ध हैं", "സാധാരണ എപ്പോഴാണ് സൗകര്യം"),
+  f("weekly", "weekly", "profile", "offer", 1, "times", "When are you free?", "आप कब खाली हैं?", "സാധാരണ എപ്പോഴാണ് സൗകര്യം"),
   f("days-off", "days-off", "profile", "offer", 1, "times", "Days off and leave", "छुट्टी के दिन", "അവധി ദിവസങ്ങൾ"),
   f("festivals", "festivals", "profile", "offer", 1, "times", "Festival days", "त्योहार के दिन", "ഉത്സവ ദിവസങ്ങൾ"),
   f("identity", "identity", "identity", "verify", 3, "identity", "Prove who you are", "अपनी पहचान दें", "നിങ്ങളുടെ തിരിച്ചറിയൽ"),

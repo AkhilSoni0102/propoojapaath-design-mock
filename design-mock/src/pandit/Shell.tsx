@@ -65,17 +65,27 @@ export function PanditShell() {
             titleIsHeading={!ownTitle}
             onBack={def.layout === "inner" ? () => go(tabScreen) : undefined}
             onHome={() => go("home")}
-            tabs={TABS.map((x) => ({ id: x.id, label: t(x.key), on: def.tab === x.id && def.layout === "tab", onClick: () => go(x.screen) }))}
+            // the wide bar's pills: three of the tabs, then Help and contact (Profile is in his menu)
+            tabs={[
+              ...TABS.filter((x) => x.id !== "profile").map((x) => ({ id: x.id, label: t(x.key), on: def.tab === x.id && def.layout === "tab", onClick: () => go(x.screen) })),
+              { id: "help", label: t("kit.menuHelp"), on: def.id === "help", onClick: () => go("help") },
+            ]}
             lang={s.lang}
             onLang={(c) => setState({ lang: c })}
             unread={s.unread}
             onBell={() => go("updates")}
             showBell={def.id !== "updates"}
             avatarName={pick(RAMESH.name)}
+            avatarSub={`+91 ${RAMESH.phoneMasked}`}
             menu={[
               { label: t("kit.myProfile"), icon: "user", onClick: () => go("profile") },
-              { label: t("kit.myAccount"), icon: "shield", onClick: () => go("account") },
-              { label: t("kit.signOut"), icon: "out", onClick: () => go("sign-in") },
+              { label: t("kit.menuAvailability"), icon: "calendar", onClick: () => go("availability") },
+              { label: t("kit.menuVerify"), icon: "mic", onClick: () => go("recite") },
+              { label: t("kit.menuSettings"), icon: "edit", onClick: () => go("account"), line: true },
+              { label: t("kit.menuHelp"), icon: "help", onClick: () => go("help") },
+              { label: t("kit.menuRefer"), icon: "users", onClick: () => go("refer") },
+              { label: t("kit.menuPrivacy"), icon: "shield", onClick: () => go("help") },
+              { label: t("kit.signOut"), icon: "out", onClick: () => go("sign-in"), line: true },
             ]}
           />
         )}

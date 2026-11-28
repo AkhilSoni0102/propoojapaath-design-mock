@@ -54,6 +54,12 @@
 /* while the logo flies in, the heading and the line under it wait, then fade in */
 .start-head { transition: opacity 0.35s ease; }
 .start-landing .start-head { opacity: 0; transition: none; }
+/* the incoming screen fades in by opacity only while the logo flies (no slide that would fight the flight) */
+html.start-landing .k-enter { animation-name: start-fade; }
+
+/* the bar on the welcome slides: no small logo (the big one is in the rings) */
+.start-top.is-welcome { gap: 6px; }
+.start-top.is-welcome .start-top__name { margin-left: 4px; }
 
 /* ---------- language ---------- */
 .start-lang .start-head .k-title { font-size: clamp(26px, 7cqw, 32px); }
@@ -222,6 +228,17 @@
 .start-welcome .start-body { padding-bottom: calc(32px + var(--safe-bottom)); }
 .start-welcome__mid { margin-block: auto; padding-block: 12px 24px; }
 .start-welcome__go { margin-top: 0; }
+/* one slide's words: fixed heights (two lines of title, three of the line), so a longer Hindi line
+   never moves the rings above or the dots below; only the words change, with a short fade */
+.start-slide { animation: start-fade 0.35s ease both; }
+.start-slide .k-title { display: grid; align-items: center; min-height: calc(2 * 1.15em); }
+.start-slide .start-line { min-height: calc(3 * 1.35em); }
+/* three dots: each a 48px button, the current one a longer gold pill */
+.start-dots { display: flex; justify-content: center; gap: 2px; margin-top: 10px; }
+.start-dot { display: grid; place-items: center; width: var(--touch); height: var(--touch); padding: 0; border: 0; border-radius: 50%; background: none; cursor: pointer; }
+.start-dot > i { width: 10px; height: 10px; border-radius: var(--r-pill); background: var(--muted); opacity: 0.45; transition: width 0.3s var(--ease), background-color 0.3s ease, opacity 0.3s ease; }
+.start-dot[aria-current="step"] > i { width: 30px; background: var(--gold); opacity: 1; }
+.start-dot:focus-visible { outline: 2px solid var(--gold); outline-offset: -4px; }
 @container app (min-width: 760px) { .start-welcome__go { width: 100%; max-width: 360px; margin-inline: auto; } }
 /* a very short screen (620px or less): a little less air around the block, so Get started is exactly in view */
 :where(:root[data-fit~="h620"]) .start-welcome__mid { padding-block: 4px 16px; }

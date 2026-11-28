@@ -4,7 +4,7 @@
 // Outcomes: verified, being checked, or a calm other way forward.
 import { useEffect, useState, type ReactNode } from "react";
 import type { ScreenProps } from "../../mock/registry";
-import { StepShell, StepFooter, Button, CameraFrame, Chips, Turning, Avatar, StatusBadge, Icon, type IconName } from "../../kit";
+import { StepShell, StepFooter, Button, CameraFrame, Chips, Turning, Avatar, StatusBadge, Icon, Tile, type IconName } from "../../kit";
 import { DocArt, StageArt } from "../../art";
 import { useT, pick } from "../../i18n";
 import { setState as setStore, usePlatform } from "../../mock/store";
@@ -14,6 +14,13 @@ import { stepNumber, TOTAL_STEPS, nextAfter, backFrom } from "../shared/flow";
 import { useStepTimer, prefersReducedMotion, LivenessArt, CardGuide, TickSeal, type Liveness } from "./local";
 
 const STEP = () => stepNumber("identity");
+const ID_DOCS: { id: string; note: string }[] = [
+  { id: "aadhaar", note: "verify.doc.noteBoth" },
+  { id: "pan", note: "verify.doc.noteFront" },
+  { id: "voter_id", note: "verify.doc.noteBoth" },
+  { id: "driving_licence", note: "verify.doc.noteBoth" },
+  { id: "passport", note: "verify.doc.notePhoto" },
+];
 
 export function Identity({ state, setState: go }: ScreenProps) {
   const t = useT();
@@ -76,21 +83,30 @@ export function Identity({ state, setState: go }: ScreenProps) {
         </div>
       ),
     });
+    // the plain question and the documents as picture tiles (as the website); a tile opens the ID photo;
+    // DigiLocker stays as the other way; "Do this later" goes on to the next step
     default: return shell(t("verify.id.title"), (
       <div className="verify-picks">
-        <button type="button" className="k-btn k-btn--primary verify-pick" onClick={() => go("digilocker")}>
-          <span className="verify-pick__art"><DocArt kind="digilocker" size={60} /></span>
-          <span className="verify-pick__text"><strong>{t("verify.id.digi")}</strong><small>{t("verify.id.digiSub")}</small></span>
-          <Icon name="forward" size={24} />
-        </button>
-        <button type="button" className="k-btn k-btn--secondary verify-pick" onClick={() => go("id-photo")}>
-          <span className="verify-pick__art"><DocArt kind="id-photo" size={60} /></span>
-          <span className="verify-pick__text"><strong>{t("verify.id.photo")}</strong><small>{t("verify.id.photoSub")}</small></span>
-          <Icon name="forward" size={24} />
-        </button>
         <p className="verify-privacy"><Icon name="lock" size={20} />{t("verify.id.private")}</p>
+        <div className="verify-docq">
+          <h2 className="verify-docq__q"><span className="k-iconcircle"><Icon name="idcard" size={20} /></span>{t("verify.id.which")}</h2>
+          <p className="k-muted">{t("verify.id.whichHint")}</p>
+        </div>
+        <div className="verify-docs" role="group" aria-label={t("verify.id.which")}>
+          {ID_DOCS.map((d) => (
+            <Tile key={d.id} art={<DocArt kind="id-photo" size={52} />} label={t(`verify.doc.${d.id}`)} sub={t(d.note)} onClick={() => go("id-photo")} />
+          ))}
+        </div>
+        <ul className="verify-how">
+          <li><DocArt kind="id-photo" size={56} /><span>{t("verify.id.howDoc")}</span></li>
+          <li><DocArt kind="selfie" size={56} /><span>{t("verify.id.howSelfie")}</span></li>
+          <li><StageArt stage="identity" size={56} /><span>{t("verify.id.howTeam")}</span></li>
+        </ul>
+        <Button variant="wide" art={<DocArt kind="digilocker" size={40} />} label={t("verify.id.digi")} onClick={() => go("digilocker")} />
       </div>
-    ), { art: <StageArt stage="identity" size={104} /> });
+    ), {
+      footer: <div className="k-actions"><Button variant="secondary" block label={t("verify.later")} onClick={() => nextAfter("identity")} /></div>,
+    });
   }
 }
 

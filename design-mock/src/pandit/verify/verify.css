@@ -328,3 +328,17 @@
 :where(:root[data-fit~="h620"]) .verify-r__note strong { overflow-wrap: break-word; }
 :where(:root[data-fit~="h620"]) .verify-r__headset { width: 80px; height: 80px; }
 :where(:root[data-fit~="h620"]) .verify-r__note > svg { width: 80px; height: 80px; }
+
+/* identity: the plain question, the documents as compact picture tiles, how it goes */
+.verify-docq { display: grid; gap: 4px; }
+.verify-docq__q { display: flex; align-items: center; gap: 10px; font-family: var(--font-body); font-size: var(--fs-body); font-weight: 600; line-height: 1.3; }
+.verify-docq__q .k-iconcircle { flex: none; color: var(--gold-text); }
+.verify-docs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.verify-how { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.verify-how > li { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.verify-how > li > span { min-width: 0; color: var(--muted); font-size: var(--fs-small); overflow-wrap: break-word; }
+.verify-how svg { flex: none; }
+@container app (min-width: 760px) { .verify-docs { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+/* "Do this later" under the gold button */
+.verify-later { display: flex; width: fit-content; margin: 4px auto 0; }
+.verify-missing { display: grid; gap: 12px; margin-top: 14px; }

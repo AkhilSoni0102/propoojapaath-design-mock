@@ -213,3 +213,10 @@
   .about-years { grid-template-columns: repeat(6, minmax(0, 1fr)); }
   .about-photo__circle { width: 140px; height: 140px; }
 }
+
+/* "Where you learned": compact picture tiles, three across on every width (as the website) */
+.about-tiles.is-edu { gap: 10px; }
+.about-tiles.is-edu .about-tile { min-height: 100px; padding: 12px 8px 10px; gap: 6px; }
+.about-tiles.is-edu .about-bigicon { width: 46px; height: 46px; }
+.about-tiles.is-edu .about-tile.is-on .about-bigicon { background: var(--gold); color: var(--on-gold); }
+@container app (min-width: 760px) { .about-tiles.is-edu { grid-template-columns: repeat(3, minmax(0, 1fr)); } }

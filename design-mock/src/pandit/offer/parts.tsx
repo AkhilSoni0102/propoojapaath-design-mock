@@ -1,7 +1,7 @@
 // Local pieces for the offer package. Candidates for the kit (see the builder report):
 // FestivalArt, HomeLockArt, AreaArt, PriceScale, Stepper, WeekGrid, MonthCalendar, AnswerPair, useScreenPreset.
 import { useRef, useState, type CSSProperties, type ReactNode } from "react";
-import { Icon, IconButton, type IconName } from "../../kit";
+import { Button, Chips, Icon, IconButton, Input, Switch, type IconName } from "../../kit";
 import { PujaArt } from "../../art";
 import { useT } from "../../i18n";
 import { formatRupees } from "../../data/pujas";
@@ -326,6 +326,153 @@ export function AnswerPair({ value, onChange, label }: { value: "free" | "busy" 
         <span className="offer-answer__mark" aria-hidden="true">{value === "busy" ? <Icon name="close" size={16} /> : null}</span>
         <span>{t("offer.notAvailable")}</span>
       </button>
+    </div>
+  );
+}
+
+// ---------------------------------------------------------------------------------------------
+// Exact times (the website's TimesEditor, apps/web/ui/ob/steps-offer.tsx): the same on the sign-up
+// step and the Availability tab. "Every week" (Monday first) and "One day only" (by date), each row
+// with its remove button; one action, "Add a time", opens the add form in place: From and To, every
+// week on chosen days or one date only. Sample data only; nothing is saved anywhere.
+export interface TimeSlot { weekday: number | null; date: string | null; from: number; to: number } // weekday 1..7 = Mon..Sun; minutes
+
+export const SAMPLE_TIMES: TimeSlot[] = [
+  ...[1, 2, 3, 4, 5].map((w) => ({ weekday: w, date: null, from: 6 * 60, to: 11 * 60 })),
+  ...[6, 7].map((w) => ({ weekday: w, date: null, from: 16 * 60, to: 20 * 60 + 30 })),
+  { weekday: null, date: "2026-12-06", from: 9 * 60, to: 13 * 60 },
+];
+
+const QUICK: { key: string; days: number[] }[] = [
+  { key: "offer.times.everyDay", days: [1, 2, 3, 4, 5, 6, 7] },
+  { key: "offer.times.monToFri", days: [1, 2, 3, 4, 5] },
+  { key: "offer.times.weekend", days: [6, 7] },
+];
+
+const toMinute = (v: string): number | null => { const m = /^(\d{1,2}):(\d{2})$/.exec(v); return m ? Number(m[1]) * 60 + Number(m[2]) : null; };
+const clock = (m: number, lang: string) => {
+  const d = new Date(2024, 0, 1, Math.floor(m / 60) % 24, m % 60);
+  try { return d.toLocaleTimeString(`${lang}-IN`, { hour: "numeric", minute: "2-digit" }); } catch { return `${Math.floor(m / 60)}:${String(m % 60).padStart(2, "0")}`; }
+};
+function dayWord(x: TimeSlot, lang: string): string {
+  const d = x.weekday !== null ? new Date(2024, 0, x.weekday) : new Date(`${x.date}T06:00:00`); // 2024-01-01 was a Monday
+  const o: Intl.DateTimeFormatOptions = x.weekday !== null ? { weekday: "long" } : { weekday: "long", day: "numeric", month: "long" };
+  try { return d.toLocaleDateString(`${lang}-IN`, o); } catch { return d.toLocaleDateString("en-IN", o); }
+}
+const sortTimes = (a: TimeSlot[]) => [...a].sort((p, q) =>
+  (p.weekday === null ? 1 : 0) - (q.weekday === null ? 1 : 0) || (p.weekday ?? 0) - (q.weekday ?? 0) || (p.date ?? "").localeCompare(q.date ?? "") || p.from - q.from);
+const overlaps = (a: TimeSlot, b: TimeSlot) =>
+  (a.weekday !== null ? a.weekday === b.weekday : a.date === b.date) && a.from < b.to && b.from < a.to;
+
+/** A sun on the soft-gold circle: the empty list. */
+function SunArt({ size = 88 }: { size?: number }) {
+  return (
+    <Frame size={size}>
+      {Array.from({ length: 8 }, (_, i) => <rect key={i} className="art-gl" x="46" y="14" width="4" height="10" rx="2" transform={`rotate(${i * 45} 48 48)`} />)}
+      <circle className="art-g" cx="48" cy="48" r="16" />
+      <circle className="art-gl" cx="48" cy="48" r="8" />
+    </Frame>
+  );
+}
+
+type TimeErrors = Partial<Record<"from" | "to" | "times" | "days" | "date", string>>;
+const TODAY_ISO = "2026-11-24";
+const LAST_ISO = "2027-11-24";
+
+function AddTime({ slots, lang, onAdd, onCancel }: { slots: TimeSlot[]; lang: string; onAdd: (a: TimeSlot[]) => void; onCancel: () => void }) {
+  const t = useT();
+  const [from, setFrom] = useState("");
+  const [to, setTo] = useState("");
+  const [repeat, setRepeat] = useState(true);
+  const [days, setDays] = useState<number[]>([]);
+  const [date, setDate] = useState("");
+  const [err, setErr] = useState<TimeErrors>({});
+  const names = weekdayNames(lang);
+  const same = (a: number[]) => a.length === days.length && a.every((w) => days.includes(w));
+  const add = () => {
+    const e: TimeErrors = {};
+    const start = toMinute(from);
+    let end = toMinute(to);
+    if (start === null) e.from = t("offer.times.timeErr");
+    if (end === null) e.to = t("offer.times.timeErr");
+    if (end === 0 && start !== null && start > 0) end = 1440; // "to 12:00 am" = midnight at the end of that day
+    if (start !== null && end !== null && end <= start) e.to = t("offer.times.endErr");
+    if (repeat && !days.length) e.days = t("offer.times.daysErr");
+    if (!repeat && (!date || date < TODAY_ISO || date > LAST_ISO)) e.date = t("offer.times.dateErr");
+    let added: TimeSlot[] = [];
+    if (start !== null && end !== null && !Object.keys(e).length) {
+      added = repeat ? [...days].sort().map((w) => ({ weekday: w, date: null, from: start, to: end! })) : [{ weekday: null, date, from: start, to: end }];
+      if (added.some((a) => slots.some((b) => overlaps(a, b)))) e.times = t("offer.times.overlap");
+    }
+    setErr(e);
+    if (!Object.keys(e).length) onAdd(added);
+  };
+  return (
+    <div className="offer-tform">
+      <div className="offer-tform__times">
+        <Input type="time" step={900} label={t("offer.times.from")} value={from} error={err.from} onChange={(ev) => setFrom(ev.target.value)} />
+        <Input type="time" step={900} label={t("offer.times.to")} value={to} error={err.to} onChange={(ev) => setTo(ev.target.value)} />
+      </div>
+      {err.times && <p className="k-field__error" role="alert"><Icon name="info" size={18} />{err.times}</p>}
+      <div className="offer-tform__switch">
+        <span className="k-iconcircle"><Icon name="refresh" size={20} /></span>
+        <span className="offer-tform__switchtext"><strong id="offer-repeat">{t("offer.times.repeats")}</strong><small>{t("offer.times.repeatsSub")}</small></span>
+        <Switch checked={repeat} onChange={setRepeat} labelledBy="offer-repeat" />
+      </div>
+      {repeat ? (
+        <div className="offer-tform__days">
+          <Label icon="calendar">{t("offer.times.days")}</Label>
+          <Chips label={t("offer.times.days")} options={QUICK.map((q) => ({ value: q.key, label: t(q.key) }))}
+            value={QUICK.filter((q) => same(q.days)).map((q) => q.key)}
+            onChange={(v) => { const q = QUICK.find((x) => x.key === v[v.length - 1]); if (q) setDays([...q.days]); }} />
+          <Chips multi label={t("offer.times.days")} options={names.map((n, i) => ({ value: String(i + 1), label: n }))}
+            value={days.map(String)} onChange={(v) => setDays(v.map(Number))} />
+          {err.days && <p className="k-field__error" role="alert"><Icon name="info" size={18} />{err.days}</p>}
+        </div>
+      ) : (
+        <Input type="date" min={TODAY_ISO} max={LAST_ISO} label={t("offer.times.date")} value={date} error={err.date} onChange={(ev) => setDate(ev.target.value)} />
+      )}
+      <div className="offer-tform__actions">
+        <Button variant="primary" icon="check" label={t("offer.times.add")} onClick={add} />
+        <Button variant="link" label={t("offer.times.cancel")} onClick={onCancel} />
+      </div>
+    </div>
+  );
+}
+
+export function TimesEditor({ slots, onChange, lang }: { slots: TimeSlot[]; onChange: (s: TimeSlot[]) => void; lang: string }) {
+  const t = useT();
+  const [adding, setAdding] = useState(false);
+  const sorted = sortTimes(slots);
+  const weekly = sorted.filter((x) => x.weekday !== null);
+  const once = sorted.filter((x) => x.weekday === null);
+  const row = (x: TimeSlot) => {
+    const day = dayWord(x, lang);
+    const range = t("offer.times.range", { from: clock(x.from, lang), to: clock(x.to, lang) });
+    return (
+      <li key={`${x.weekday ?? x.date}-${x.from}`} className="offer-trow">
+        <span className="k-iconcircle"><Icon name={x.weekday !== null ? "clock" : "calendar"} size={22} /></span>
+        <span className="offer-trow__text"><strong>{day}</strong><span>{range}</span></span>
+        <IconButton icon="trash" label={t("offer.times.remove", { when: `${day}, ${range}` })} onClick={() => onChange(slots.filter((y) => y !== x))} />
+      </li>
+    );
+  };
+  return (
+    <div className="offer-times">
+      {!slots.length && !adding && (
+        <div className="offer-times__empty"><SunArt /><p className="k-muted">{t("offer.times.empty")}</p></div>
+      )}
+      {weekly.length > 0 && (
+        <section className="offer-times__group"><h3 className="offer-times__head">{t("offer.times.weekly")}</h3><ul>{weekly.map(row)}</ul></section>
+      )}
+      {once.length > 0 && (
+        <section className="offer-times__group"><h3 className="offer-times__head">{t("offer.times.once")}</h3><ul>{once.map(row)}</ul></section>
+      )}
+      {adding ? (
+        <AddTime slots={slots} lang={lang} onAdd={(a) => { onChange(sortTimes([...slots, ...a])); setAdding(false); }} onCancel={() => setAdding(false)} />
+      ) : (
+        <Button variant={slots.length ? "secondary" : "primary"} block icon="plus" label={t("offer.times.addTime")} onClick={() => setAdding(true)} />
+      )}
     </div>
   );
 }

@@ -20,11 +20,17 @@ Screenshot with `mockshots.mjs` at 360x780, 390x844 and 1280x800, light and dark
 |---|---|---|---|
 | reveal | playing, final | Decisions, Opening: lotus reveal on every opening; the mock's choreography | kalash, big petals, small petals, glow, sparkles, shine, name letter by letter; a tap skips; first open goes to #language, later to #home; reduced motion: final frame at once and a Continue button, no timer |
 | language | default, chosen | Opening: full-screen language list | 12 languages each in its own script (LanguageList); a speaker on every row; choosing sets the language at once; one Continue |
-| welcome | default | Opening: ONE welcome screen | picture + one line + "Get started"; no slides |
-| sign-in | empty, filled, error, sending | Plan: mobile mandatory, OTP | +91 field, big gold "Send code"; error under the field; "sending" keeps the button size (Turning plain) |
-| code | empty, filled, error, wait | Plan: OTP | OtpBoxes (6); auto-read look; resend wait shown as a picture/count, not a paragraph; change number |
+| welcome | slide-1, slide-2, slide-3 | Opening: three welcome slides (28 Nov, as the website) | the logo with its glow in the two turning mandala rings stays still; only the title, the line and the button change (Next, Next, Get started); three dots, the current one a longer gold pill (each dot a 48px button); top bar: the name, the language button (opens #language), the sun or moon; Back on slides 2 and 3; Get started: the logo flies into sign-in |
+| sign-in | empty, filled, error, sending | Plan: mobile mandatory, OTP | no Back (the small logo in the bar instead); +91 field, big gold "Send code"; error under the field; "sending" keeps the button size (Turning plain) |
+| code | empty, sms-consent (android), quicktype (ios), filled, error, wait | Plan: OTP | OtpBoxes (6); resend wait shown as a ring and count; change number; Back to sign-in. Code accepted: a pandit with a profile (any Home scenario but new) goes to Home and the logo flies into the small logo at the top left; a new pandit goes on to the optional Google step and consent |
 | google-link | default, linked | Decisions: Google optional | can be skipped; never required |
 | consent | default, agreed | Plan: consent records | short, icon per point; one Agree button, pinned at the bottom with the full-terms link |
+
+The travelling logo (`start/travel.ts`): ONE logo that moves instead of cutting, 0.95 s, `cubic-bezier(0.6, 0, 0.2, 1)`,
+transform only, while the incoming screen fades in by opacity only. Reveal -> language list or Home; language Continue ->
+the welcome rings; Get started on the last slide -> the logo above the sign-in title; an accepted code -> Home's top bar.
+Only from a tap on the screen itself: a screen picked in the mock bar just shows. None with reduced motion or settle().
+The landing logo is hidden only until the copy lands; a safety timer always removes the copy and shows the logo.
 
 ### about (src/pandit/about) - sign-up steps 1-5, all in StepShell
 
@@ -43,7 +49,7 @@ Screenshot with `mockshots.mjs` at 360x780, 390x844 and 1280x800, light and dark
 | choose-pujas | none, some | Decisions, Choosing pujas | two-column grid of large Tiles with PujaArt over the name; selected = gold border and tick; 26 pujas |
 | puja-details | first, same-as-previous, outlier-price | Decisions, Per-puja details | one short screen per puja; its picture; big "Same as the previous puja"; price with the suggested range; duration chips; switches (online by video call, outstation, team size) |
 | service-areas | list, empty, map, fix | Decisions, Service areas | list (pin, place, distance), "Add another area", up to five; tapping one opens MapStandIn with circle and distance chips |
-| weekly | default, changed | Availability: weekly blocks | morning / afternoon / evening per day; whole-column toggle; cells at least 48px |
+| weekly | default, changed | Availability as exact times (27 Nov) | the list of times: "Every week" (Monday first) and "One day only" (by date), each with a remove button; "Add a time" opens the form in place: From and To, "Repeats every week" on chosen days (Every day, Monday to Friday, Saturday and Sunday, or single days) or one date; end after start, no overlaps; default = empty list (sun picture, "No times added yet."), changed = sample times |
 | days-off | default, leave-added | days off and leave | calendar cells 48px; leave as a range |
 | festivals | default, answered | festival-day calendar | festival pictures; free / busy per festival |
 | home-address | prefilled, edit | private home address | says it is private (lock icon); prefilled from DigiLocker |
@@ -53,19 +59,19 @@ Screenshot with `mockshots.mjs` at 360x780, 390x844 and 1280x800, light and dark
 
 | Route | States | Implements | Acceptance |
 |---|---|---|---|
-| identity | choose, digilocker, digilocker-handoff, digilocker-done, selfie, id-photo, id-back, being-checked, verified, not-verified | Decisions, Identity | one screen, two full-width buttons with pictures: gold "Verify with DigiLocker", outlined "Photograph my ID card"; selfie in CameraFrame portrait |
-| device-check | default, system-ask (android, ios), mic-ok, camera-ok, blocked, blocked-safari (website), no-camera (website) | Plan: mic and camera check | pictures (HintArt mic/camera); system-ask = the system permission prompt over the step; blocked shows how to allow (blocked-safari: the Safari "aA" steps; no-camera: a computer with no camera) |
+| identity | choose, digilocker, digilocker-handoff, digilocker-done, selfie, id-photo, id-back, being-checked, verified, not-verified | Decisions, Identity | choose: the plain question "Which identity document will you show?", the five documents as picture tiles (each with front and back, front only or photo page; a tile opens the ID photo), how it goes in three pictures, DigiLocker as the other way, and "Do this later" (on to the next step); selfie in CameraFrame portrait |
+| device-check | default, system-ask (android, ios), mic-ok, camera-ok, blocked, blocked-safari (website), no-camera (website) | Plan: mic and camera check | pictures (HintArt mic/camera); system-ask = the system permission prompt over the step; blocked shows how to allow (blocked-safari: the Safari "aA" steps; no-camera: a computer with no camera); "Do this later" under the gold button (on past the recitation) |
 | recite | ready, countdown, recording, interrupted (all platforms), review, sending, verified, checking, not-passed, tries-used | Decisions: Shloka reveal, Passed, Not passed, Being checked | one stable layout; ready shows only the puja picture + name + one Record; shloka NAME large inside the frame in 3-2-1 and while reciting; passed = lotus blooms in the same frame, gold tick, "Verified", the puja picture lights, next-puja button, about 2.5 s, tap skips, nothing else moves; not passed = one HintCard, TryMarks with one dimmed, "Record again", no red, never "failed", never a number; checking = Turning in the frame + "Our team will listen"; tries used = "ask for a human review" |
 | profile-preview | default | Plan: preview | what families will see; edit links |
-| submit | default, notify-ask, notify-system (android, ios), sms (website), submitted | Plan: submit + notifications | notification question before the device prompt (notify-system: the system prompt itself; the website asks for SMS alerts instead); Milestone lotus once |
+| submit | default, notify-ask, notify-system (android, ios), sms (website), submitted | Plan: submit + notifications | a recitation left for later is named ("Our team needs to hear one recitation...") with "Recite now"; notification question before the device prompt (notify-system: the system prompt itself; the website asks for SMS alerts instead); Milestone lotus once |
 
 ### app (src/pandit/app) - tabs and inner pages - ml for Home
 
 | Route | States | Layout | Implements | Acceptance |
 |---|---|---|---|---|
-| home | new, part-way, ready-to-submit, under-review, changes-requested, rejected, suspended, verified, after-recitation | tab | Decisions, Home | namaste line; ONE maroon next-step card (picture, the action as its title, time estimate, one gold button); StationStrip (logo on the current station); a row of PujaRings; nothing else; changes-requested card takes him to the marked steps; rejected shows reason, re-apply date and a contact button; suspended shows a suspension card; neither says "with our team" |
+| home | new, part-way, ready-to-submit, under-review, changes-requested, rejected, suspended, verified, after-recitation | tab | Home as the website (28 Nov) | muted "Namaste, {name}" and the heading "Your knowledge, found by the families who need it" (the paragraph on wide screens); the maroon "Your next step" card: status badge (to Updates), the progress bar with the logo riding its front edge, one guidance line (with the time), one gold button, for every state; the notice card when action is needed (the marked parts, the reason and re-apply date, the hold reason); "What you can do here" four action cards with ticks; his pujas in rings; "What you get with ProPoojaPaath" four maroon cards (a sideways strip on a phone); "How it works" three numbered steps. Wide: greeting left, card right, four across, steps three across |
 | my-pujas | default | tab | Puja picture | every chosen puja's PujaRing and state; verify to unlock |
-| availability | default, paused, saved | tab | Availability + pause switch | weekly blocks, days off, festivals; Save / Saved same size |
+| availability | default, paused, saved | tab | Availability + pause switch | "When you are free": the same exact-times list as the sign-up step (sample times), days off, festivals; Save / Saved same size |
 | profile | default, verified | tab | Decisions, Profile tab | maroon identity card; SectionTiles (icon + tick or empty ring) that reopen the step with Edit; "See how families will see you"; share link; refer; Help, language, account rows |
 | public-preview | default, share-sheet (android, ios), shared | inner | public profile | no phone or address; the share button pinned at the bottom on a phone; in the apps only a share target (WhatsApp, Messages, Mail or Gmail, Copy) gives "shared": closing the sheet without a choice (system Back, Escape, its close control, a tap on the scrim) returns to the state it was opened from |
 | refer | default, share-sheet (android, ios), shared | inner | refer-a-pandit | share link (the share sheet as on public-preview); tracking only |
@@ -74,6 +80,11 @@ Screenshot with `mockshots.mjs` at 360x780, 390x844 and 1280x800, light and dark
 | account | default, paused, delete-ask, delete-requested | inner | settings | sign-in methods; notifications; voice; pause switch; delete (48 h) as a small link |
 | assisted | ask, allowed, ended | bare | assisted access | "Allow Meera from ProPoojaPaath for 24 hours"; never asks for his code |
 | update-app, offline, open-browser | default | bare | system screens (update-app: Android and iOS only; open-browser: website only) | one picture, one line, one button |
+
+Wide top bar (760px+, `kit/chrome.tsx` TopBar): pills Home, My pujas, Availability, Help and contact; the language button;
+the sun or moon; the bell; his initial in a circle opening his menu: name and masked number, My profile, Availability, Get
+verified (recite), a line, Settings (My account), Help and contact, Refer a pandit, Privacy policy (Help, which links it), a
+line, Sign out (sign-in). Phones keep the four bottom tabs.
 
 ### kit (foundation)
 

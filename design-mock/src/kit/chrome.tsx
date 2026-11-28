@@ -8,7 +8,7 @@ import { Avatar, Sheet } from "./surfaces";
 import { useT } from "../i18n";
 import { LANGUAGES } from "../data/languages";
 import { useSystemBack } from "../mock/back";
-import { usePlatform, getState } from "../mock/store";
+import { usePlatform, getState, setState, useMock } from "../mock/store";
 import { go } from "../mock/router";
 
 /** The bell: outline bell in a 48px target, gold count (9+ cap), one swing when the count grows. */
@@ -77,7 +77,26 @@ export function GlobeButton({ value, onChange, showName = false }: { value: stri
   );
 }
 
-export interface MenuItem { label: string; icon?: IconName; onClick: () => void }
+/** Is the screen dark now (the mock's own choice, or the device's when it is on Auto)? */
+function isDark(): boolean {
+  const m = getState().theme;
+  if (m !== "auto") return m === "dark";
+  try { return !!window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches; } catch { return false; }
+}
+
+/** The sun or the moon: a light or dark screen (the sun shows on a dark screen, the moon on a light one). */
+export function AppearanceButton() {
+  const t = useT();
+  useMock(); // redraw when the theme changes from the mock bar
+  const dark = isDark();
+  return (
+    <IconButton icon={dark ? "sun" : "moon"} label={dark ? t("kit.toLight") : t("kit.toDark")}
+      onClick={() => setState({ theme: dark ? "light" : "dark" })} />
+  );
+}
+
+/** `line`: a thin divider above this entry. */
+export interface MenuItem { label: string; icon?: IconName; onClick: () => void; line?: boolean }
 
 /** The photo circle that opens a small menu (wide top bar). */
 export function AvatarMenu({ name, sub, items }: { name: string; sub?: string; items: MenuItem[] }) {
@@ -93,16 +112,19 @@ export function AvatarMenu({ name, sub, items }: { name: string; sub?: string; i
   }, [open]);
   return (
     <div className="k-menu" ref={box}>
-      <button type="button" className="k-menu__btn" aria-haspopup="menu" aria-expanded={open} aria-label={t("kit.menu")} onClick={() => setOpen(!open)}>
+      <button type="button" className="k-menu__btn" aria-haspopup="menu" aria-expanded={open} aria-label={`${t("kit.menuOpen")}: ${name}`} onClick={() => setOpen(!open)}>
         <Avatar name={name} size={44} />
       </button>
       {open && (
-        <div className="k-menu__list" role="menu">
-          <div className="k-menu__head"><strong>{name}</strong>{sub && <small>{sub}</small>}</div>
+        <div className="k-menu__list" role="menu" aria-label={t("kit.menuOpen")}>
+          <div className="k-menu__head"><strong>{name}</strong>{sub && <small className="k-nowrap">{sub}</small>}</div>
           {items.map((it) => (
-            <button key={it.label} type="button" role="menuitem" onClick={() => { setOpen(false); it.onClick(); }}>
-              {it.icon && <Icon name={it.icon} size={20} />}{it.label}
-            </button>
+            <div key={it.label} className="k-menu__item" role="none">
+              {it.line && <hr className="k-menu__line" />}
+              <button type="button" role="menuitem" onClick={() => { setOpen(false); it.onClick(); }}>
+                {it.icon && <Icon name={it.icon} size={20} />}{it.label}
+              </button>
+            </div>
           ))}
         </div>
       )}
@@ -116,10 +138,10 @@ export interface TopTab { id: string; label: string; on: boolean; onClick: () =>
  * The pandit top bar, sticky. Phone (under 760px): logo + name, or Back + title on inner pages;
  * the globe next to the bell. 760px+: logo + name, the four tabs as pill links, globe, bell, avatar menu.
  */
-export function TopBar({ title, titleIsHeading = false, onBack, onHome, tabs = [], lang, onLang, unread = 0, onBell, avatarName, menu = [], showBell = true }: {
+export function TopBar({ title, titleIsHeading = false, onBack, onHome, tabs = [], lang, onLang, unread = 0, onBell, avatarName, avatarSub, menu = [], showBell = true }: {
   /** titleIsHeading: the phone bar's title is the page's h1 (an inner page that draws no heading of its own). */
   title?: string; titleIsHeading?: boolean; onBack?: () => void; onHome?: () => void; tabs?: TopTab[]; lang: string; onLang: (c: string) => void;
-  unread?: number; onBell?: () => void; avatarName: string; menu?: MenuItem[]; showBell?: boolean;
+  unread?: number; onBell?: () => void; avatarName: string; avatarSub?: string; menu?: MenuItem[]; showBell?: boolean;
 }) {
   const t = useT();
   const inner = !!onBack;
@@ -154,8 +176,9 @@ export function TopBar({ title, titleIsHeading = false, onBack, onHome, tabs = [
       {/* The globe: an icon on phones and on the narrower wide bar (760-1023px, P-13); the named pill from 1024px. */}
       <span className="k-top__globe is-icon"><GlobeButton value={lang} onChange={onLang} /></span>
       <span className="k-top__globe is-named"><GlobeButton value={lang} onChange={onLang} showName /></span>
+      <span className="k-wide"><AppearanceButton /></span>
       {showBell && <Bell count={unread} onClick={onBell} />}
-      {menu.length > 0 && <span className="k-wide"><AvatarMenu name={avatarName} items={menu} /></span>}
+      {menu.length > 0 && <span className="k-wide"><AvatarMenu name={avatarName} sub={avatarSub} items={menu} /></span>}
     </header>
   );
 }

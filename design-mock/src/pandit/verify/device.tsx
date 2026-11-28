@@ -51,7 +51,15 @@ export function DeviceCheck({ state, setState: go }: ScreenProps) {
     <div className="verify-dev" data-state={state}>
       <StepShell step={stepNumber("device-check")} total={TOTAL_STEPS} title={t("verify.dev.title")} onBack={() => backFrom("device-check")}
         sticky
-        footer={<div className="k-actions">{btn}</div>}>
+        footer={
+          <>
+            <div className="k-actions">{btn}</div>
+            {/* "Do this later": on past the recitation; the last step then names what is missing */}
+            {state !== "mic-ok" && state !== "camera-ok" && (
+              <Button variant="link" className="verify-later" label={t("verify.later")} onClick={() => nextAfter("recite")} />
+            )}
+          </>
+        }>
         <div className="verify-devs">
           <DeviceCard name={t("verify.dev.mic")} mark={mic}
             picture={<HintArt kind="mic" size={pic} />}
