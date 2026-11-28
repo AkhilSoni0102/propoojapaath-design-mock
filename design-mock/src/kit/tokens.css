@@ -1,0 +1,293 @@
+/* ProPoojaPaath design tokens, ported from reference/PPP_Mock
+   (pandit-app/web/pandit-app.css, ops-console/ops-console.css, web/logo-reveal.css).
+
+   THE THEME RULE: every colour in this project is a token defined here. Light on bare :root,
+   dark under prefers-color-scheme (unless the page is forced light) and again under
+   [data-theme="dark"]. No colour literal may appear in any other CSS or TSX file.
+   The default theme follows the device; the mock bar can force one with data-theme on <html>. */
+
+:root {
+  color-scheme: light;
+
+  /* ---- fonts ---- */
+  --font-display: "Marcellus", "Mukta", "Noto Serif Bengali", "Noto Serif Gujarati", "Noto Serif Gurmukhi",
+    "Noto Serif Kannada", "Noto Serif Malayalam", "Noto Serif Oriya", "Noto Serif Tamil", "Noto Serif Telugu",
+    "Iowan Old Style", Palatino, Georgia, serif;
+  --font-body: "Mukta", "Noto Sans Bengali", "Noto Sans Gujarati", "Noto Sans Gurmukhi", "Noto Sans Kannada",
+    "Anek Malayalam", "Noto Sans Malayalam", "Noto Sans Oriya", "Noto Sans Tamil", "Noto Sans Telugu", system-ui, -apple-system,
+    "Segoe UI", Roboto, "Noto Sans Devanagari", sans-serif;
+
+  /* ---- type scale (nothing under 15px: decisions 24 Nov 2026) ---- */
+  --fs-min: 15px;
+  --fs-small: 15.5px;
+  --fs-body: 17px;
+  --fs-lead: 19px;
+  --fs-card-title: 20px;
+  --fs-banner-title: 23px;
+  --fs-title: clamp(26px, 6cqw, 34px);
+  --fs-headline: clamp(24px, 6.4cqw, 30px);
+  --lh-body: 1.45;
+  --lh-title: 1.15;
+
+  /* ---- shape ---- */
+  --r-pill: 999px;
+  --r-input: 12px;
+  --r-tile: 14px;
+  --r-card: 16px;
+  --r-camera: 18px;
+  --r-banner: 20px;
+  --border: 1.5px;
+  --icon-circle: 40px;
+  --touch: 48px;
+  --btn-h: 50px;
+  --btn-h-small: 48px;
+  --bar-h: 64px;
+  --tabs-h: 64px;
+
+  /* ---- spacing ---- */
+  --gutter-l: max(16px, env(safe-area-inset-left, 0px));
+  --gutter-r: max(16px, env(safe-area-inset-right, 0px));
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --col: 560px;
+  --col-wide: 1000px;
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-5: 22px;
+  --sp-6: 28px;
+
+  /* ---- motion ---- */
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-bloom: cubic-bezier(0.22, 1.18, 0.36, 1);
+  --ease-travel: cubic-bezier(0.6, 0, 0.2, 1);
+
+  /* ---- colour: themed (light) ---- */
+  --bg: #fff8ec;
+  --surface: #ffffff;
+  --field: #fffdf8;
+  --ink: #3d1708;
+  --muted: #7b563a;
+  --line: #e6d0b1;
+  --field-line: #e6d0b1;          /* an empty one-time-code box (stronger than --line in dark) */
+  --gold: #e8961e;
+  --gold-soft: #fcebcb;
+  --gold-text: #a86708;          /* gold used as text on cream (current tab, "New") */
+  --on-gold: #2a0f0a;
+  --done: #2e7d4f;
+  --error: #b3261e;
+  --gold-ring: rgba(232, 150, 30, 0.3);
+  --gold-glow: rgba(240, 176, 64, 0.55);
+  --gold-halo: rgba(240, 176, 64, 0.22);
+  --gold-halo-far: rgba(240, 176, 64, 0.08);
+  --row-hover: rgba(252, 235, 203, 0.55);
+  --shadow-menu: 0 18px 40px rgba(0, 0, 0, 0.22);
+  --shadow-card: 0 10px 28px rgba(61, 23, 8, 0.08);
+  --scrim: rgba(29, 10, 8, 0.45);
+
+  /* logo reveal and decorative logos (logo-reveal.css) */
+  --lr-ink: #8a3a0a;
+  --lr-rule: #d98a1f;
+  --lr-spark: #e2941b;
+  --lr-spark-glow: rgba(226, 148, 27, 0.55);
+  --lr-glow: 0.8;
+  --open-bg: radial-gradient(110% 85% at 50% 40%, #fffbf2 0%, #fff1dc 58%, #fbe3c0 100%);
+  --pulse-light: radial-gradient(circle, rgba(255, 196, 92, 0.8) 0%, rgba(255, 196, 92, 0) 70%);
+  --shine: linear-gradient(105deg, transparent 42%, rgba(255, 255, 255, 0.65) 50%, transparent 58%);
+
+  /* states of kit pieces (r3): disabled primary, locked puja art, puja ring marks, switch */
+  --btn-off-bg: #f6dcaa;
+  --btn-off-ink: #8a6a4c;
+  --locked-art-opacity: 0.5;
+  --locked-art-filter: saturate(0.35);
+  --ring-locked: #d9bb92;
+  --ring-turn: #d98a1f;
+  --open-mandala: rgba(217, 138, 31, 0.2);
+  --camera-figure: #8a5a30;
+  --camera-figure-halo: rgba(240, 176, 64, 0.12);
+
+  /* drawn map stand-in */
+  --map-land: #f1e4cb;
+  --map-water: #cfe0e6;
+  --map-road: #fffaf0;
+  --map-park: #e3e7c4;
+  --map-pin: #c8620e;
+  --map-pin-ring: #ffffff;
+
+  /* pictures (src/art): two-tone gold and maroon on a soft-gold circle */
+  --art-bg: #fcebcb;
+  --art-gold: #e8961e;
+  --art-gold-light: #f6c85f;
+  --art-maroon: #7a2e12;
+  --art-cream: #fff8ec;
+  --art-line: #e6d0b1;
+  --art-mid: #a8471a;
+  --art-skin: #e2a873;
+  --art-hair: #3e1407;
+
+  /* ---- colour: fixed in both themes (maroon surfaces, gold gradient, camera) ---- */
+  --grad-primary: linear-gradient(180deg, #f6c85f, #e8961e);
+  --grad-progress: linear-gradient(90deg, #e8961e, #f6c85f);
+  --shadow-primary: 0 8px 22px rgba(232, 150, 30, 0.28);
+  --shadow-primary-hover: 0 12px 26px rgba(232, 150, 30, 0.4);
+  --surface-maroon: radial-gradient(120% 140% at 85% 0%, #5a3216 0%, #2c120c 55%, #1d0a08 100%);
+  --surface-side: radial-gradient(140% 80% at 20% 0%, #4a2912 0%, #2c120c 55%, #1d0a08 100%);
+  --maroon-ink: #f8e6c4;
+  --maroon-muted: #cdab88;
+  --maroon-gold: #f0b040;
+  --maroon-done: #7fd1a0;
+  --maroon-error: #ffa094;
+  --maroon-line: rgba(248, 230, 196, 0.45);
+  --maroon-hover: rgba(248, 230, 196, 0.12);
+  --maroon-track: rgba(240, 176, 64, 0.22);
+  --maroon-current: rgba(240, 176, 64, 0.15);
+  --maroon-deep: #2c120c;
+  --verified-glow: 0 0 0 1.5px #f0b040, 0 14px 44px rgba(240, 176, 64, 0.3);
+  --camera-bg: #1d0a08;
+  --camera-sample: radial-gradient(80% 80% at 50% 40%, #4a2912, #1d0a08);
+  --camera-face: #6e4626;
+  --camera-body: #3a1f0e;
+  --camera-shawl: #7a2e12;
+  --camera-hair: #24110a;
+  --camera-mala: #8a4a26;
+  --camera-tilak: #e8961e;
+  --camera-tilak-white: #f8e6c4;
+  --camera-mark: rgba(240, 176, 64, 0.16);
+  --camera-guide: rgba(248, 230, 196, 0.6);
+  --camera-ink: #f8e6c4;
+  --camera-muted: #cdab88;
+  --camera-chip: rgba(0, 0, 0, 0.6);
+  --camera-overlay: rgba(29, 10, 8, 0.82);
+  --camera-plate: #1d0a08;
+  --rec-dot: #ff5a4a;
+  --white: #ffffff;
+  --helping-strip: linear-gradient(90deg, #f6c85f, #e8961e);
+
+  /* ---- the mock bar (not product UI): neutral, so it never reads as part of the design ---- */
+  --mock-bg: #26272b;
+  --mock-ink: #f1f1f3;
+  --mock-muted: #b9bac2;
+  --mock-line: #4a4b52;
+  --mock-field: #34353b;
+  --mock-on: #f1f1f3;
+  --mock-on-ink: #26272b;
+
+  /* ---- the device frame (mock chrome, src/mock/frame.css): the notch and the Dynamic Island ---- */
+  --frame-cutout: #000000;
+
+  /* ---- Sign in with Apple (kit AppleButton, iOS only): black in light, white in dark; never gold ---- */
+  --apple-btn-bg: #000000;
+  --apple-btn-ink: #ffffff;
+}
+
+/* ---- safe areas per platform (P-03) ----
+   The website (no data-platform on <html>) uses none: the host skeleton already pads :root by the top
+   and bottom insets, so applying env() again would double them. The apps take the device's own bars
+   (drawn by the mock's device frame). Left and right keep env() everywhere (--gutter-l / --gutter-r). */
+:root:not([data-platform]) { --safe-top: 0px; --safe-bottom: 0px; }
+:root[data-platform="android"][data-device="buttons"] { --safe-top: 24px; --safe-bottom: 48px; }
+:root[data-platform="android"][data-device="gesture"] { --safe-top: 24px; --safe-bottom: 24px; }
+:root[data-platform="ios"][data-device="se"] { --safe-top: 20px; --safe-bottom: 0px; }
+:root[data-platform="ios"][data-device="notch"] { --safe-top: 47px; --safe-bottom: 34px; }
+:root[data-platform="ios"][data-device="island"] { --safe-top: 59px; --safe-bottom: 34px; }
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #1d0a08;
+    --surface: #2a120d;
+    --field: #24100b;
+    --ink: #f8e6c4;
+    --muted: #cdab88;
+    --line: #53301f;
+    --field-line: #7a5236;
+    --gold: #f0b040;
+    --gold-soft: #3d2411;
+    --gold-text: #f0b040;
+    --on-gold: #2a0f0a;
+    --done: #7fd1a0;
+    --error: #ffa094;
+    --gold-ring: rgba(240, 176, 64, 0.3);
+    --row-hover: rgba(61, 36, 17, 0.55);
+    --shadow-card: 0 10px 28px rgba(0, 0, 0, 0.3);
+    --scrim: rgba(0, 0, 0, 0.55);
+    --lr-ink: #f3c15a;
+    --lr-rule: #e0a030;
+    --lr-spark: #ffd98a;
+    --lr-spark-glow: rgba(255, 190, 90, 0.9);
+    --lr-glow: 1;
+    --btn-off-bg: #33190f;
+    --btn-off-ink: #b3927a;
+    --locked-art-opacity: 0.55;
+    --locked-art-filter: none;
+    --ring-locked: #7a5236;
+    --ring-turn: #f0b040;
+    --open-mandala: rgba(240, 176, 64, 0.16);
+    --open-bg: radial-gradient(95% 75% at 50% 40%, #4a2912 0%, #2c120c 46%, #1d0a08 100%);
+    --map-land: #3a2418;
+    --map-water: #1f3340;
+    --map-road: #5a3d2a;
+    --map-park: #3b3a20;
+    --art-bg: #3d2411;
+    --art-gold: #f0b040;
+    --art-gold-light: #ffd98a;
+    --art-maroon: #f8e6c4;
+    --art-cream: #2a120d;
+    --art-line: #53301f;
+    --art-mid: #b5703f;
+    --art-skin: #cf915c;
+    --art-hair: #24110a;
+    --apple-btn-bg: #ffffff;
+    --apple-btn-ink: #000000;
+  }
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #1d0a08;
+  --surface: #2a120d;
+  --field: #24100b;
+  --ink: #f8e6c4;
+  --muted: #cdab88;
+  --line: #53301f;
+  --field-line: #7a5236;
+  --gold: #f0b040;
+  --gold-soft: #3d2411;
+  --gold-text: #f0b040;
+  --on-gold: #2a0f0a;
+  --done: #7fd1a0;
+  --error: #ffa094;
+  --gold-ring: rgba(240, 176, 64, 0.3);
+  --row-hover: rgba(61, 36, 17, 0.55);
+  --shadow-card: 0 10px 28px rgba(0, 0, 0, 0.3);
+  --scrim: rgba(0, 0, 0, 0.55);
+  --lr-ink: #f3c15a;
+  --lr-rule: #e0a030;
+  --lr-spark: #ffd98a;
+  --lr-spark-glow: rgba(255, 190, 90, 0.9);
+  --lr-glow: 1;
+  --btn-off-bg: #33190f;
+  --btn-off-ink: #b3927a;
+  --locked-art-opacity: 0.55;
+  --locked-art-filter: none;
+  --ring-locked: #7a5236;
+  --ring-turn: #f0b040;
+  --open-mandala: rgba(240, 176, 64, 0.16);
+  --open-bg: radial-gradient(95% 75% at 50% 40%, #4a2912 0%, #2c120c 46%, #1d0a08 100%);
+  --map-land: #3a2418;
+  --map-water: #1f3340;
+  --map-road: #5a3d2a;
+  --map-park: #3b3a20;
+  --art-bg: #3d2411;
+  --art-gold: #f0b040;
+  --art-gold-light: #ffd98a;
+  --art-maroon: #f8e6c4;
+  --art-cream: #2a120d;
+  --art-line: #53301f;
+  --art-mid: #b5703f;
+  --art-skin: #cf915c;
+  --art-hair: #24110a;
+  --apple-btn-bg: #ffffff;
+  --apple-btn-ink: #000000;
+}

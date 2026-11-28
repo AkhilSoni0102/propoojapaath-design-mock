@@ -1,0 +1,117 @@
+/* System stand-ins (src/mock/system.tsx): neutral, never the brand look. Mock tokens only (the same in
+   both themes, like the mock bar), the shared --scrim, and a "System" tag in the corner.
+   Floors still hold: text 15px or more, targets 48px or more. */
+
+.sys-tag {
+  position: absolute; top: 8px; right: 10px; z-index: 1; padding: 1px 7px; border: 1px solid var(--mock-line); border-radius: 6px;
+  background: var(--mock-bg); color: var(--mock-muted); font: 700 15px/1.3 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  letter-spacing: 0.02em; pointer-events: none;
+}
+.sys-tag.is-inline { position: static; flex: none; }
+
+.sys-modal, .sys-dialog, .sys-sheet, .sys-kbd, .sys-browser, .mock-toast {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans Devanagari", sans-serif;
+}
+.sys-modal { position: fixed; inset: 0; z-index: 55; display: grid; place-items: center; padding: 24px; }
+.sys-modal.is-bottom { place-items: end stretch; padding: 0; }
+.sys-scrim { position: absolute; inset: 0; background: var(--scrim); animation: k-fade 0.2s ease both; }
+
+/* ---------- dialog ---------- */
+.sys-dialog {
+  position: relative; display: grid; gap: 14px; width: min(320px, 100%);
+  background: var(--mock-field); color: var(--mock-ink); box-shadow: var(--shadow-menu); animation: k-fade 0.2s ease both;
+}
+.sys-dialog__title { font-weight: 400; overflow-wrap: anywhere; }
+.sys-dialog__body { color: var(--mock-muted); font-size: 15px; line-height: 1.4; }
+.sys-dialog__buttons { display: flex; }
+.sys-dialog__btn { min-height: var(--touch); padding: 8px 14px; border: 0; background: none; color: var(--mock-ink); font: inherit; font-size: 16px; font-weight: 600; cursor: pointer; }
+.sys-dialog__btn:focus-visible { outline: 2px solid var(--mock-on); outline-offset: -2px; }
+
+/* Android: Material dialog, 28px corners, text buttons on the right (stacked full width when three) */
+.sys-dialog.is-android { padding: 24px 24px 14px; border-radius: 28px; }
+.sys-dialog.is-android .sys-dialog__icon { justify-self: center; color: var(--mock-ink); }
+.sys-dialog.is-android .sys-dialog__title { font-size: 22px; line-height: 1.3; padding-right: 64px; }
+.sys-dialog.is-android .sys-dialog__icon + .sys-dialog__title { padding-right: 0; text-align: center; }
+.sys-dialog.is-android .sys-dialog__buttons { justify-content: flex-end; flex-wrap: wrap; gap: 4px; margin-right: -10px; }
+.sys-dialog.is-android.is-stacked .sys-dialog__buttons { flex-direction: column; margin: 0; gap: 6px; }
+.sys-dialog.is-android.is-stacked .sys-dialog__btn { width: 100%; border-radius: var(--r-pill); background: var(--mock-bg); }
+
+/* iOS: alert, 14px corners, centred words, buttons side by side under a hairline */
+.sys-dialog.is-ios { gap: 0; width: min(290px, 100%); padding: 0; border-radius: 14px; text-align: center; overflow: hidden; }
+.sys-dialog.is-ios .sys-dialog__title { padding: 40px 18px 4px; font-size: 17px; font-weight: 600; line-height: 1.3; }
+.sys-dialog.is-ios .sys-dialog__body { padding: 0 18px 18px; }
+.sys-dialog.is-ios .sys-dialog__buttons { border-top: 1px solid var(--mock-line); }
+.sys-dialog.is-ios .sys-dialog__btn { flex: 1 1 0; font-weight: 400; font-size: 17px; }
+.sys-dialog.is-ios .sys-dialog__btn + .sys-dialog__btn { border-left: 1px solid var(--mock-line); font-weight: 600; }
+.sys-dialog.is-ios.is-stacked .sys-dialog__buttons { flex-direction: column; }
+.sys-dialog.is-ios.is-stacked .sys-dialog__btn + .sys-dialog__btn { border-left: 0; border-top: 1px solid var(--mock-line); }
+
+/* ---------- bottom sheets (SMS consent, share) ---------- */
+.sys-sheet {
+  position: relative; display: grid; gap: 14px; width: 100%; max-width: 560px; margin: 0 auto;
+  padding: 12px 20px calc(16px + var(--safe-bottom)); border-radius: 24px 24px 0 0;
+  background: var(--mock-field); color: var(--mock-ink); box-shadow: var(--shadow-menu); animation: k-in 0.25s var(--ease) both;
+}
+.sys-sheet__grip { justify-self: center; width: 36px; height: 4px; border-radius: var(--r-pill); background: var(--mock-line); }
+.sys-sheet__title { padding-right: 70px; font-size: 18px; font-weight: 600; line-height: 1.35; overflow-wrap: anywhere; }
+.sys-sms { display: grid; gap: 6px; padding: 12px 14px; border: 1px solid var(--mock-line); border-radius: 14px; background: var(--mock-bg); }
+.sys-sms small { color: var(--mock-muted); font-size: 15px; }
+.sys-sms p { font-size: 15px; line-height: 1.4; white-space: pre-line; overflow-wrap: anywhere; }
+.sys-sheet__buttons { display: flex; justify-content: flex-end; gap: 8px; }
+.sys-textbtn { min-height: var(--touch); min-width: var(--touch); padding: 8px 16px; border: 0; border-radius: var(--r-pill); background: none; color: var(--mock-ink); font: inherit; font-size: 16px; cursor: pointer; }
+.sys-textbtn.is-strong { font-weight: 700; }
+.sys-textbtn:focus-visible, .sys-roundbtn:focus-visible, .sys-share__target:focus-visible, .sys-kbd__chip:focus-visible { outline: 2px solid var(--mock-on); outline-offset: 1px; }
+.sys-roundbtn { flex: none; display: grid; place-items: center; width: var(--touch); height: var(--touch); padding: 0; border: 0; border-radius: 50%; background: var(--mock-bg); color: var(--mock-ink); cursor: pointer; }
+
+.sys-share__link { display: flex; align-items: center; gap: 12px; padding: 10px 0 12px; border-bottom: 1px solid var(--mock-line); margin-top: 26px; }
+.sys-share__logo { flex: none; display: grid; place-items: center; width: 48px; height: 48px; border-radius: 12px; background: var(--mock-bg); }
+.sys-share__logo img { width: 38px; height: 38px; object-fit: contain; }
+.sys-share__text { flex: 1; min-width: 0; display: grid; }
+.sys-share__text strong { font-size: 16px; }
+.sys-share__text small { color: var(--mock-muted); font-size: 15px; overflow-wrap: anywhere; }
+.sys-share__seg { display: inline-block; max-width: 100%; white-space: nowrap; overflow-wrap: normal; }
+.sys-share__targets { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+.sys-share__target { display: grid; justify-items: center; gap: 6px; min-height: var(--touch); padding: 6px 2px; border: 0; border-radius: 14px; background: none; color: var(--mock-ink); font: inherit; font-size: 15px; line-height: 1.2; cursor: pointer; overflow-wrap: anywhere; }
+/* a target's name is never broken inside a word ("WhatsApp", "Messages"); under 360px the row gives the four
+   targets the room instead (narrower sheet sides and gaps) */
+.sys-share__target { overflow-wrap: normal; word-break: keep-all; }
+@container app (max-width: 359.98px) {
+  .sys-sheet:has(.sys-share__targets) { padding-inline: 10px; }
+  .sys-share__targets { gap: 0; }
+  .sys-share__target { padding-inline: 0; }
+}
+.sys-share__circle { display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%; background: var(--mock-bg); border: 1px solid var(--mock-line); }
+
+/* ---------- iOS QuickType strip + number pad ---------- */
+.sys-kbd {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 54; padding-bottom: var(--safe-bottom);
+  background: var(--mock-bg); color: var(--mock-ink); box-shadow: 0 -1px 0 var(--mock-line); animation: k-in 0.25s var(--ease) both;
+}
+.sys-kbd > .sys-tag { top: 12px; right: 10px; }
+.sys-kbd__strip { display: flex; justify-content: center; min-height: 48px; padding: 0 8px; border-bottom: 1px solid var(--mock-line); background: var(--mock-field); }
+.sys-kbd__chip { display: grid; justify-items: center; align-content: center; gap: 0; min-width: 160px; min-height: 48px; padding: 2px 16px; border: 0; border-radius: 10px; background: none; color: var(--mock-ink); font: inherit; line-height: 1.15; cursor: pointer; }
+.sys-kbd__chip small { color: var(--mock-muted); font-size: 15px; }
+.sys-kbd__chip strong { font-size: 17px; letter-spacing: 0.08em; }
+.sys-kbd__pad { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-rows: 49px; gap: 6px; height: 216px; padding: 6px; }
+.sys-kbd__pad span { display: grid; place-items: center; border-radius: 6px; background: var(--mock-field); font-size: 22px; }
+.sys-kbd__pad span.is-blank { background: none; }
+
+/* ---------- in-app browser header (in the page flow) ---------- */
+.sys-browser {
+  position: relative; display: flex; align-items: center; gap: 10px;
+  /* it starts below the status bar, which the frame tints to this bar's colour while it shows (frame.css) */
+  margin-top: var(--safe-top); padding: 6px 12px; background: var(--mock-field); color: var(--mock-ink); border-bottom: 1px solid var(--mock-line);
+}
+.sys-browser > .sys-tag { position: static; order: 9; flex: none; }
+.sys-browser__addr { flex: 1; min-width: 0; display: flex; align-items: center; justify-content: center; gap: 6px; min-height: 40px; padding: 4px 12px; border-radius: 10px; background: var(--mock-bg); font-size: 15px; overflow-wrap: anywhere; }
+.sys-browser:not(.is-ios) .sys-browser__addr { justify-content: flex-start; background: none; }
+
+/* ---------- the mock-only toast (top centre, under the status bar) ---------- */
+.mock-toast {
+  position: fixed; z-index: 80; top: calc(12px + var(--safe-top)); left: 0; right: 0; margin-inline: auto;
+  display: flex; align-items: center; gap: 10px; width: max-content; max-width: min(calc(var(--frame-w, 100vw) - 24px), calc(100vw - 24px));
+  min-height: var(--touch); padding: 8px 16px 8px 10px;
+  border: 1px solid var(--mock-line); border-radius: 12px; background: var(--mock-bg); color: var(--mock-ink);
+  font-size: 15px; font-weight: 600; line-height: 1.25; text-align: left; box-shadow: var(--shadow-menu); cursor: pointer;
+  animation: k-fade 0.2s ease both;
+}

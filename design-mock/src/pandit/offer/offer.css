@@ -1,0 +1,266 @@
+/* Offer package (steps 6-11, 13, 14). Colours: tokens only. Breakpoint: the app container at 760px. */
+
+/* ---------- the count pill in the kit's sticky step footer (StepShell sticky) ---------- */
+.offer-count { display: flex; justify-content: center; }
+.offer-count__pill {
+  display: inline-flex; align-items: center; gap: 8px; min-height: 36px; padding: 4px 14px;
+  border: var(--border) solid var(--line); border-radius: var(--r-pill); background: var(--surface);
+  color: var(--muted); font-size: var(--fs-small); font-weight: 600;
+}
+.offer-count.is-on .offer-count__pill { border-color: var(--gold); background: var(--gold-soft); color: var(--ink); }
+.offer-count__pill svg { color: var(--gold-text); }
+@container app (min-width: 760px) {
+  .k-stepshell.is-sticky .k-stepshell__foot:has(.offer-count) { grid-template-columns: 1fr auto; align-items: center; }
+  .k-stepshell.is-sticky .k-stepshell__foot .offer-count { justify-content: flex-start; }
+  .k-stepshell.is-sticky .k-stepshell__foot:has(.offer-count) .k-field__error { grid-column: 1 / -1; }
+}
+
+/* ---------- small headings ---------- */
+.offer-label { display: flex; align-items: center; gap: 10px; font-family: var(--font-body); font-size: var(--fs-body); font-weight: 600; line-height: 1.25; }
+.offer-label .k-iconcircle { color: var(--gold-text); }
+.offer-block { display: grid; gap: 12px; }
+
+/* ---------- 6. choose pujas ---------- */
+.offer-search {
+  display: flex; align-items: center; gap: 4px;
+  min-height: 56px; padding: 3px 4px 3px 14px;
+  border: var(--border) solid var(--line); border-radius: var(--r-pill); background: var(--field);
+  box-shadow: 0 0 0 6px var(--bg);
+}
+.offer-search:focus-within { border-color: var(--gold); box-shadow: 0 0 0 6px var(--bg), 0 0 0 9px var(--gold-ring); }
+.offer-search__icon { flex: none; display: grid; color: var(--muted); }
+.offer-search__input {
+  flex: 1; min-width: 0; min-height: var(--touch); padding: 0 6px; border: 0; background: none;
+  color: var(--ink); font: inherit; font-size: var(--fs-body);
+}
+.offer-search__input:focus { outline: none; }
+.offer-search__input::placeholder { color: var(--muted); opacity: 0.85; }
+.offer-search__input::-webkit-search-cancel-button { display: none; }
+.offer-mic {
+  flex: none; position: relative; display: grid; place-items: center; width: var(--touch); height: var(--touch);
+  border: 0; border-radius: 50%; background: var(--grad-primary); color: var(--on-gold); cursor: pointer;
+  box-shadow: var(--shadow-primary);
+}
+.offer-mic.is-on { animation: offer-listen 1.2s ease-in-out infinite alternate; }
+@keyframes offer-listen { from { box-shadow: 0 0 0 0 var(--gold-glow); } to { box-shadow: 0 0 0 10px var(--gold-halo); } }
+
+.offer-group { display: grid; gap: 12px; }
+.offer-group__head {
+  display: flex; align-items: center; gap: 12px;
+  font-family: var(--font-display); font-weight: 400; font-size: var(--fs-card-title); line-height: 1.2;
+}
+.offer-group__head > span:nth-child(2) { flex: 1; min-width: 0; }
+.offer-group__count {
+  display: inline-flex; align-items: center; gap: 4px; min-height: 30px; padding: 2px 10px;
+  border-radius: var(--r-pill); background: var(--gold); color: var(--on-gold);
+  font-family: var(--font-body); font-size: var(--fs-min); font-weight: 700;
+}
+.offer-tiles .k-tile { min-height: 150px; padding-top: 14px; }
+.offer-tiles .k-tile.is-on { background: var(--gold-soft); }
+/* every drawing keeps its soft-gold circle; on a chosen tile the circle gets a thin gold edge so it
+   still reads against the soft-gold fill (selection = gold border, tick and fill, never a white disc) */
+.offer-tiles .k-tile.is-on .art-bg { fill: var(--art-bg); stroke: var(--gold); stroke-width: 1.5px; vector-effect: non-scaling-stroke; }
+@container app (min-width: 760px) {
+  .offer-tiles { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+
+/* ---------- 7. details per puja ---------- */
+.offer-pujaart { display: grid; place-items: center; border-radius: 50%; box-shadow: 0 0 0 4px var(--gold-ring); animation: offer-pop 0.45s var(--ease) both; }
+@keyframes offer-pop { from { transform: scale(0.85); opacity: 0; } }
+.offer-strip { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; list-style: none; }
+.offer-strip__btn {
+  position: relative; display: grid; place-items: center; width: 52px; height: 52px; padding: 0;
+  border: 2px dashed var(--line); border-radius: 50%; background: none; cursor: pointer; opacity: 0.75;
+}
+.offer-strip__btn.is-done { border-style: solid; border-color: var(--gold); opacity: 1; }
+.offer-strip__btn.is-now { border-style: solid; border-color: var(--gold); opacity: 1; box-shadow: 0 0 0 3px var(--gold-ring); }
+.offer-strip__tick {
+  position: absolute; right: -4px; bottom: -4px; display: grid; place-items: center; width: 22px; height: 22px;
+  border-radius: 50%; background: var(--gold); color: var(--on-gold);
+}
+.offer-same { justify-content: flex-start; text-align: left; font-weight: 600; }
+.offer-same .k-btn__labels { flex: 1; }
+.offer-same.is-pressed .k-btn__icon { color: var(--gold-text); }
+
+.offer-price { display: flex; align-items: center; gap: 10px; }
+.offer-price__sign { flex: none; display: grid; place-items: center; width: var(--touch); height: var(--touch); border-radius: 50%; background: var(--gold-soft); font-size: 24px; font-weight: 700; }
+.offer-price__input { flex: 1; min-width: 0; font-size: 26px; font-weight: 700; letter-spacing: 0.02em; }
+.offer-scale { display: grid; gap: 8px; padding: 6px 2px 0; }
+.offer-scale__track { position: relative; height: 14px; border-radius: var(--r-pill); background: var(--line); }
+.offer-scale__band { position: absolute; top: 0; bottom: 0; border-radius: var(--r-pill); background: var(--gold); opacity: 0.55; }
+.offer-scale__mark {
+  position: absolute; top: 50%; display: grid; place-items: center; width: 28px; height: 28px; margin: -14px 0 0 -14px;
+  border: 3px solid var(--bg); border-radius: 50%; background: var(--gold); color: var(--on-gold); box-shadow: 0 0 0 1.5px var(--gold);
+  transition: left 0.35s var(--ease);
+}
+.offer-scale__key { display: flex; align-items: center; gap: 8px; color: var(--muted); font-size: var(--fs-small); }
+.offer-scale__key i { flex: none; width: 26px; height: 10px; border-radius: var(--r-pill); background: var(--gold); opacity: 0.55; }
+.offer-flag { font-weight: 600; }
+/* a screen 800px tall or less (fit tier h800, set by src/mock/MockBar.tsx: the window below the mock bar in the
+   apps, the window on the website): when the price note shows, the puja's picture steps down to half size, so
+   the note under the scale is in view above the pinned "Next puja" foot (the strip below still shows the puja) */
+:where(:root[data-fit~="h800"]) .k-stepshell:has(.offer-flag) .k-stepshell__art { margin: 0 0 6px; }
+:where(:root[data-fit~="h800"]) .k-stepshell:has(.offer-flag) .offer-pujaart { zoom: 0.5; box-shadow: 0 0 0 2px var(--gold-ring); }
+.offer-stepper { flex: none; display: inline-flex; align-items: center; gap: 4px; }
+.offer-stepper__value { min-width: 30px; text-align: center; font-size: 22px; font-weight: 700; line-height: 1; }
+
+/* ---------- 8. service areas ---------- */
+.offer-arearow { cursor: pointer; }
+.offer-arearow .k-iconcircle { color: var(--map-pin); }
+.offer-arearow.is-flag { box-shadow: inset 4px 0 0 var(--error); }
+.offer-arearow.is-flag .k-iconcircle { color: var(--error); }
+.offer-arearow .offer-arearow__flag { display: inline-flex; align-items: center; gap: 4px; color: var(--error); font-weight: 600; }
+.offer-km {
+  flex: none; padding: 4px 10px; border: var(--border) solid var(--gold); border-radius: var(--r-pill);
+  background: var(--gold-soft); font-weight: 700; font-size: var(--fs-small); white-space: nowrap;
+}
+.offer-addrow { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+.offer-pins { display: inline-flex; gap: 2px; }
+.offer-pins i { display: grid; color: var(--line); }
+.offer-pins i.is-on { color: var(--gold-text); }
+.offer-mapfoot { align-items: center; justify-content: space-between; }
+
+/* ---------- on / off mark (shape, not colour alone) ---------- */
+.offer-mark {
+  display: grid; place-items: center; width: 30px; height: 30px; border: 2px solid currentColor; border-radius: 50%;
+  color: var(--muted); opacity: 0.7;
+}
+.offer-mark.is-on { border-color: var(--on-gold); background: var(--on-gold); color: var(--gold); opacity: 1; }
+
+/* ---------- 9. weekly grid ---------- */
+.offer-week { display: grid; grid-template-columns: minmax(40px, auto) repeat(3, minmax(0, 1fr)); gap: 6px; width: 100%; justify-self: stretch; }
+.offer-week__row { display: contents; }
+.offer-week__head {
+  display: grid; justify-items: center; align-content: center; gap: 2px; min-height: 92px; padding: 8px 4px;
+  border: var(--border) solid var(--line); border-radius: var(--r-tile); background: var(--surface); color: var(--ink);
+  cursor: pointer; text-align: center; line-height: 1.2;
+}
+.offer-week__head svg { color: var(--gold-text); }
+/* a slot name is never broken inside a word ("Afternoon" stays whole); under 360px the grid gives the three
+   slot columns the room instead (narrower gaps, side padding and day column, the 15px floor size) */
+.offer-week__head strong { font-size: var(--fs-small); overflow-wrap: normal; word-break: keep-all; hyphens: manual; }
+@container app (max-width: 359.98px) {
+  .offer-week { grid-template-columns: minmax(34px, auto) repeat(3, minmax(0, 1fr)); gap: 4px; }
+  .offer-week__head { padding-inline: 0; }
+  .offer-week__head strong { font-size: var(--fs-min); }
+}
+.offer-week__head small { color: var(--muted); font-size: var(--fs-min); }
+.offer-week__head.is-on { border-color: var(--gold); background: var(--gold-soft); box-shadow: inset 0 -4px 0 var(--gold); }
+.offer-week__day { display: flex; align-items: center; font-weight: 700; }
+.offer-week__cell {
+  display: grid; place-items: center; min-height: 50px; padding: 0;
+  border: var(--border) solid var(--line); border-radius: var(--r-tile); background: var(--surface); cursor: pointer;
+  transition: background 0.2s, border-color 0.2s, transform 0.15s;
+}
+.offer-week__cell:active { transform: scale(0.96); }
+/* chosen = the card language everywhere else: soft gold, a gold edge and a small gold tick */
+.offer-week__cell.is-on { border-color: var(--gold); background: var(--gold-soft); box-shadow: 0 0 0 0.5px var(--gold); }
+.offer-week__cell .offer-mark { width: 28px; height: 28px; opacity: 0.55; border-width: 1.5px; }
+.offer-week__cell .offer-mark.is-on { border-color: var(--gold); background: var(--gold); color: var(--on-gold); opacity: 1; }
+.offer-weekkey { display: flex; flex-wrap: wrap; gap: 8px 20px; color: var(--muted); font-size: var(--fs-small); }
+.offer-weekkey > span { display: inline-flex; align-items: center; gap: 8px; }
+.offer-weekkey .offer-mark { width: 24px; height: 24px; }
+.offer-weekkey .offer-mark.is-on { border-color: var(--gold); background: var(--gold); color: var(--on-gold); }
+.offer-weekkey .offer-mark svg { width: 15px; height: 15px; }
+
+/* ---------- 10. days off ---------- */
+.offer-cal { display: grid; gap: 10px; }
+.offer-cal__nav { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.offer-cal__nav strong { font-family: var(--font-display); font-weight: 400; font-size: var(--fs-card-title); text-align: center; }
+.offer-cal__grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); row-gap: 4px; margin-inline: -8px; }
+.offer-cal__head { display: grid; place-items: center; min-height: 28px; color: var(--muted); font-size: var(--fs-min); font-weight: 600; }
+/* under 360px seven 48px columns do not fit (they need 336px): each day's tap area reaches 2.5px into
+   its neighbours' columns, so every target is 48px while the circles keep their own places */
+@container app (max-width: 359.98px) {
+  .offer-cal__grid > .offer-cal__day { width: calc(100% + 5px); margin-inline: -2.5px; }
+}
+.offer-cal__day {
+  position: relative; display: grid; place-items: center; min-height: 50px; min-width: 0; padding: 0;
+  border: 0; background: none; color: var(--ink); font: inherit; font-weight: 600; cursor: pointer;
+}
+.offer-cal__day > span {
+  position: relative; display: grid; place-items: center; width: 42px; height: 42px; max-width: calc(100% - 4px);
+  border: var(--border) solid transparent; border-radius: 50%;
+}
+.offer-cal__day.is-past { color: var(--muted); opacity: 0.5; cursor: default; }
+.offer-cal__day.is-today > span { border: 2px solid var(--gold); }
+.offer-cal__day.is-off > span { border: 2px dashed var(--muted); background: var(--surface); isolation: isolate; }
+.offer-cal__day.is-off > span::after {
+  content: ""; position: absolute; z-index: -1; left: 4px; right: 4px; top: 50%; height: 2px; margin-top: -1px;
+  background: var(--muted); opacity: 0.45; transform: rotate(-45deg);
+}
+.offer-cal__day.is-leave { background: var(--gold-soft); border-block: var(--border) solid var(--gold); }
+.offer-cal__day.is-leave.is-start { border-left: var(--border) solid var(--gold); border-radius: var(--r-pill) 0 0 var(--r-pill); }
+.offer-cal__day.is-leave.is-end { border-right: var(--border) solid var(--gold); border-radius: 0 var(--r-pill) var(--r-pill) 0; }
+.offer-cal__day.is-leave.is-start.is-end { border-radius: var(--r-pill); }
+.offer-cal__day.is-pending > span { background: var(--gold); color: var(--on-gold); }
+.offer-cal__key { display: flex; flex-wrap: wrap; gap: 8px 20px; color: var(--muted); font-size: var(--fs-small); }
+.offer-cal__key > span { display: inline-flex; align-items: center; gap: 8px; }
+.offer-cal__swatch { position: relative; display: inline-block; flex: none; width: 26px; height: 26px; border-radius: 50%; }
+.offer-cal__swatch.is-off { border: 2px dashed var(--muted); }
+.offer-cal__swatch.is-off::after { content: ""; position: absolute; left: 3px; right: 3px; top: 50%; height: 2px; margin-top: -1px; background: var(--muted); transform: rotate(-45deg); }
+.offer-cal__swatch.is-leave { width: 38px; border: var(--border) solid var(--gold); border-radius: var(--r-pill); background: var(--gold-soft); }
+.offer-picking {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 10px 12px; padding: 10px 14px;
+  border: var(--border) solid var(--gold); border-radius: var(--r-card); background: var(--gold-soft);
+}
+.offer-picking strong { flex: 1 1 160px; }
+.offer-picking .k-iconcircle { background: var(--surface); }
+.offer-addleave { justify-self: start; }
+
+/* ---------- 11. festivals ---------- */
+.offer-allfree { justify-self: start; }
+.offer-fests { display: grid; gap: 12px; }
+@container app (min-width: 760px) { .offer-fests { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.offer-fest { display: grid; gap: 12px; padding: 14px; }
+.offer-fest.is-free { border-color: var(--gold); }
+.offer-fest.is-busy { border-style: dashed; }
+.offer-fest__top { display: flex; align-items: center; gap: 14px; }
+.offer-fest__text { display: grid; gap: 2px; min-width: 0; }
+.offer-fest__text strong { font-family: var(--font-display); font-weight: 400; font-size: var(--fs-card-title); line-height: 1.2; overflow-wrap: anywhere; }
+.offer-fest__text small { display: inline-flex; align-items: center; gap: 6px; color: var(--muted); font-size: var(--fs-small); }
+.offer-answer { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.offer-answer__btn {
+  display: flex; align-items: center; justify-content: center; gap: 8px; min-height: var(--touch); padding: 6px 10px;
+  border: var(--border) solid var(--line); border-radius: var(--r-pill); background: var(--field); color: var(--ink);
+  font: inherit; font-size: var(--fs-small); font-weight: 600; line-height: 1.2; text-align: left; cursor: pointer;
+}
+.offer-answer__mark {
+  flex: none; display: grid; place-items: center; width: 24px; height: 24px; border: 2px solid var(--line); border-radius: 50%;
+}
+.offer-answer__btn.is-free.is-on { border-color: var(--gold); background: var(--gold-soft); }
+.offer-answer__btn.is-free.is-on .offer-answer__mark { border-color: var(--gold); background: var(--gold); color: var(--on-gold); }
+.offer-answer__btn.is-busy.is-on { border: 2px dashed var(--muted); }
+.offer-answer__btn.is-busy.is-on .offer-answer__mark { border-color: var(--muted); background: var(--muted); color: var(--bg); }
+
+/* ---------- 13. home address ---------- */
+.offer-private {
+  display: flex; align-items: center; gap: 10px; padding: 10px 16px; justify-self: start;
+  border-radius: var(--r-pill); background: var(--gold-soft); font-weight: 600;
+}
+.offer-private svg { flex: none; color: var(--gold-text); }
+.offer-private.is-soft { background: none; padding: 0; color: var(--muted); font-weight: 400; }
+.offer-address { display: grid; gap: 12px; justify-items: start; }
+.offer-address address { display: grid; gap: 2px; font-style: normal; font-size: var(--fs-lead); line-height: 1.35; }
+.offer-address address span { color: var(--muted); font-size: var(--fs-body); }
+.offer-fields { display: grid; gap: 18px; }
+.offer-found { display: flex; align-items: center; gap: 6px; color: var(--done); font-weight: 600; font-size: var(--fs-small); }
+
+/* ---------- 14. payout ---------- */
+.offer-paytiles .k-tile { min-height: 150px; }
+/* the UPI form on a short phone (h800: 360x780 Android and the iPhone SE with the mock bar showing): two px
+   less between its three blocks, so the page fits the screen and does not scroll by a pixel or two at rest */
+:where(:root[data-fit~="h800"]) .k-stepshell__content:has(> .offer-paytiles + .k-field) { gap: 20px; }
+.offer-saved { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 12px 14px; }
+.offer-saved__text { display: grid; gap: 2px; min-width: 0; }
+.offer-saved__text small { color: var(--muted); font-size: var(--fs-small); }
+.offer-saved__text strong { font-family: var(--font-display); font-weight: 400; font-size: var(--fs-card-title); }
+.offer-saved__num { font-size: var(--fs-lead); font-weight: 700; letter-spacing: 0.06em; }
+.offer-saved__text > .k-badge { justify-self: start; margin-top: 6px; }
+.offer-saved > .k-btn { grid-column: 1 / -1; justify-self: start; }
+
+/* hover only where there is a real pointer (a phone keeps :hover after a tap) */
+@media (hover: hover) {
+  .offer-arearow:hover { background: var(--row-hover); }
+  .offer-cal__day:hover:not(:disabled) > span { border-color: var(--gold); }
+}

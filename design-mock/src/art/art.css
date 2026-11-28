@@ -1,0 +1,65 @@
+/* Picture colours: only tokens from src/kit/tokens.css. */
+.art { display: block; flex: none; max-width: none; }
+.art-bg { fill: var(--art-bg); }
+.art-g { fill: var(--art-gold); }
+.art-gl { fill: var(--art-gold-light); }
+.art-m { fill: var(--art-maroon); }
+.art-c { fill: var(--art-cream); }
+.art-line { fill: none; stroke: var(--art-line); }
+/* Interior form: a mid-tone that stays between the main shape and the ground in both themes
+   (maroon -> rust in cream; cream -> tan in dark), so figures and folds keep their shading. */
+.art-d { fill: var(--art-mid); }
+.art-skin { fill: var(--art-skin); }
+.art-hair { fill: var(--art-hair); }
+
+/* Stroked parts (threads, ropes, rays, handles). Width is set on the element. */
+.art-sg, .art-sgl, .art-sm, .art-sc, .art-sbg, .art-sd { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.art-sd { stroke: var(--art-mid); }
+.art-sg { stroke: var(--art-gold); }
+.art-sgl { stroke: var(--art-gold-light); }
+.art-sm { stroke: var(--art-maroon); }
+.art-sc { stroke: var(--art-cream); }
+.art-sbg { stroke: var(--art-bg); }
+
+/* ---------- the gallery screen (#art) ---------- */
+.art-gal {
+  min-height: 100%;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  padding: calc(20px + var(--safe-top)) var(--gutter-r) calc(32px + var(--safe-bottom)) var(--gutter-l);
+}
+.art-gal.is-maroon { background: var(--surface-maroon); color: var(--maroon-ink); }
+.art-gal__inner { max-width: 1180px; margin: 0 auto; }
+.art-gal__head { display: flex; align-items: center; gap: 14px; margin-bottom: 6px; }
+.art-gal__title { font-family: var(--font-display); font-weight: 400; font-size: var(--fs-title); line-height: var(--lh-title); margin: 0; }
+.art-gal__line { margin: 0 0 16px; color: var(--muted); font-size: var(--fs-body); }
+.art-gal.is-maroon .art-gal__line { color: var(--maroon-muted); }
+.art-gal__switch { display: flex; flex-wrap: wrap; gap: 10px; margin: 0 0 22px; }
+.art-gal__opt {
+  min-height: 48px; min-width: 48px; padding: 8px 18px; border-radius: var(--r-pill);
+  border: var(--border) solid var(--line); background: var(--surface); color: var(--ink);
+  font: 600 var(--fs-small)/1.2 var(--font-body); cursor: pointer;
+  display: inline-flex; align-items: center; gap: 8px;
+}
+.art-gal__opt[aria-pressed="true"] { border-color: var(--gold); background: var(--gold-soft); color: var(--ink); }
+.art-gal.is-maroon .art-gal__opt { background: var(--maroon-hover); color: var(--maroon-ink); border-color: var(--maroon-line); }
+.art-gal.is-maroon .art-gal__opt[aria-pressed="true"] { border-color: var(--maroon-gold); }
+.art-gal__sec { margin: 0 0 28px; }
+.art-gal__h2 {
+  font-family: var(--font-display); font-weight: 400; font-size: var(--fs-card-title); margin: 0 0 12px;
+  display: flex; align-items: center; gap: 10px;
+}
+.art-gal__count { font: 600 var(--fs-min)/1 var(--font-body); color: var(--gold-text); }
+.art-gal.is-maroon .art-gal__count { color: var(--maroon-gold); }
+.art-gal__grid { display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); }
+.art-gal__card {
+  margin: 0; padding: 12px 14px; border-radius: var(--r-card);
+  background: var(--surface); border: var(--border) solid var(--line); box-shadow: var(--shadow-card);
+  display: flex; flex-direction: column; gap: 8px; min-width: 0;
+}
+.art-gal.is-maroon .art-gal__card { background: var(--maroon-deep); border-color: var(--maroon-line); box-shadow: none; }
+.art-gal__sizes { display: flex; align-items: flex-end; gap: 14px; }
+.art-gal__cap { font-size: var(--fs-small); line-height: 1.3; overflow-wrap: anywhere; }

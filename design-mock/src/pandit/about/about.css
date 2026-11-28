@@ -1,0 +1,215 @@
+/* About package (sign-up steps 1-5). Colours only through tokens (src/kit/tokens.css).
+   Floors: text 15px and up, touch targets 48px and up, labels wrap. Breakpoint: the app container. */
+
+.about-group { display: grid; gap: 12px; min-width: 0; }
+
+/* ---------- question heading: icon circle + a few words ---------- */
+.about-q { display: flex; align-items: center; gap: 12px; font-family: var(--font-body); font-size: var(--fs-lead); font-weight: 600; line-height: 1.25; }
+.about-q > span:last-child { min-width: 0; overflow-wrap: anywhere; }
+.about-q.is-attention { color: var(--error); }
+.about-q.is-attention .k-iconcircle { color: var(--error); }
+
+/* ---------- compact tiles ---------- */
+.about-tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.about-tiles.is-two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.about-tiles.is-one { grid-template-columns: minmax(0, 1fr); }
+.about-tiles.is-four { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.about-tiles.is-common { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.about-tile {
+  position: relative; display: grid; justify-items: center; align-content: center; gap: 6px; min-width: 0;
+  min-height: 96px; padding: 12px 6px 10px; border: var(--border) solid var(--line); border-radius: var(--r-card);
+  background: var(--surface); color: var(--ink); text-align: center; cursor: pointer;
+  transition: border-color 0.2s, box-shadow 0.2s, background 0.2s, transform 0.2s;
+}
+.about-tile:active { transform: scale(0.97); }
+.about-tile.is-on { border-color: var(--gold); background: var(--gold-soft); box-shadow: 0 0 0 1.5px var(--gold); }
+.about-tile__tick { position: absolute; top: -8px; right: -6px; z-index: 1; display: grid; place-items: center; width: 26px; height: 26px; border: 2px solid var(--bg); border-radius: 50%; background: var(--gold); color: var(--on-gold); }
+.about-tile__pic { display: grid; place-items: center; }
+.about-tile__label { max-width: 100%; font-weight: 600; line-height: 1.2; overflow-wrap: break-word; }
+.about-tile__sub { max-width: 100%; color: var(--muted); font-size: var(--fs-min); line-height: 1.2; overflow-wrap: break-word; }
+.about-tiles.is-four .about-tile { padding-inline: 4px; }
+.about-tiles.is-four .about-tile__label { font-size: var(--fs-small); }
+.about-tile.is-more { border-style: dashed; color: var(--muted); }
+.about-tile.is-more .about-tile__pic { width: 40px; height: 40px; border-radius: 50%; background: var(--gold-soft); color: var(--ink); }
+.about-tiles.is-langs .about-tile { min-height: 78px; }
+.about-tiles.is-langs .about-tile__label { font-size: 20px; font-weight: 500; }
+.about-tiles.is-langs .about-tile.is-on .about-tile__label { font-weight: 600; }
+.about-tiles.is-langs .about-tile.is-more .about-tile__label { font-size: var(--fs-body); }
+.about-pic { display: block; }
+.about-pic__om { font-family: var(--font-body); font-size: 58px; font-weight: 600; }
+.about-pic__ring { fill: none; stroke: var(--art-maroon); stroke-width: 6; }
+.about-pic__ring.is-gold { stroke: var(--art-gold); }
+.about-pic__spoke { fill: none; stroke: var(--art-maroon); stroke-width: 4; stroke-linecap: round; }
+.about-pic__spoke.is-thick { stroke-width: 6; }
+.about-pic__face { fill: var(--camera-face); }
+.about-unsure__pic { display: grid; place-items: center; width: 48px; height: 48px; border: 2px dashed var(--line); border-radius: 50%; color: var(--muted); }
+.about-bigicon { width: 52px; height: 52px; }
+.about-mark { flex: none; display: grid; place-items: center; width: var(--icon-circle); height: var(--icon-circle); border-radius: 50%; background: var(--gold-soft); color: var(--ink); font-family: var(--font-body); font-size: 17px; font-weight: 700; line-height: 1; }
+.about-tile .about-mark { width: 48px; height: 48px; font-size: 19px; }
+
+/* ---------- years: big number choices ---------- */
+.about-years { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.about-year {
+  position: relative; display: grid; justify-items: center; align-content: center; gap: 0; min-height: 76px; padding: 8px 4px;
+  border: var(--border) solid var(--line); border-radius: var(--r-card); background: var(--surface); color: var(--ink); cursor: pointer;
+  transition: border-color 0.2s, background 0.2s, transform 0.2s;
+}
+.about-year:active { transform: scale(0.97); }
+.about-year b { font-family: var(--font-display); font-weight: 400; font-size: 28px; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.about-year span:last-child { color: var(--muted); font-size: var(--fs-min); line-height: 1.2; }
+.about-year.is-on { border-color: var(--gold); background: var(--gold-soft); box-shadow: 0 0 0 1.5px var(--gold); }
+
+/* ---------- photo circle ---------- */
+.about-photo { justify-self: center; display: grid; justify-items: center; gap: 10px; padding: 4px; border: 0; border-radius: var(--r-card); background: none; color: var(--ink); cursor: pointer; }
+.about-photo__circle { position: relative; display: block; width: 124px; height: 124px; }
+.about-photo__img {
+  display: grid; place-items: center; width: 100%; height: 100%; border: 2.5px solid var(--gold); border-radius: 50%;
+  background: var(--gold-soft); color: var(--gold-text); overflow: hidden; box-shadow: 0 0 0 6px var(--gold-halo);
+}
+.about-photo__badge { position: absolute; right: -2px; bottom: 0; display: grid; place-items: center; width: 44px; height: 44px; border: 3px solid var(--bg); border-radius: 50%; background: var(--grad-primary); color: var(--on-gold); }
+.about-photo__label { min-height: var(--touch); display: inline-flex; align-items: center; padding: 6px 18px; border: var(--border) solid var(--line); border-radius: var(--r-pill); background: var(--surface); font-weight: 600; }
+.about-portrait { display: block; width: 100%; height: 100%; }
+.about-portrait__wall { fill: var(--art-bg); }
+.about-portrait__body, .about-portrait__face { fill: var(--camera-figure); }
+.about-portrait__halo { fill: none; stroke: var(--camera-figure-halo); stroke-width: 9; }
+
+/* ---------- date of birth ---------- */
+.about-dob { display: grid; gap: 7px; min-width: 0; margin: 0; padding: 0; border: 0; }
+.about-dob__row { display: grid; grid-template-columns: var(--icon-circle) minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.5fr); gap: 8px; align-items: center; max-width: 420px; }
+.about-dob__row .k-input { padding-inline: 6px; text-align: center; font-variant-numeric: tabular-nums; }
+
+/* ---------- picker rows (shakha, gotra, guru) ---------- */
+.about-prows { display: grid; border: var(--border) solid var(--line); border-radius: var(--r-card); background: var(--surface); overflow: hidden; }
+.about-prow { display: flex; align-items: center; gap: 14px; width: 100%; min-height: 68px; padding: 10px 14px; border: 0; border-top: 1px solid var(--line); background: none; color: var(--ink); text-align: left; cursor: pointer; }
+.about-prow:first-child { border-top: 0; }
+.about-prow__text { flex: 1; min-width: 0; display: grid; gap: 1px; }
+.about-prow__q { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; color: var(--muted); font-size: var(--fs-min); line-height: 1.25; }
+.about-prow__a { font-weight: 600; line-height: 1.3; overflow-wrap: anywhere; }
+.about-prow:not(.is-set) .about-prow__a { color: var(--gold-text); }
+.about-prow__end { flex: none; display: grid; color: var(--muted); }
+.about-prow.is-set .about-prow__end { color: var(--gold-text); }
+.about-prow.is-attention { box-shadow: inset 4px 0 0 var(--error); }
+.about-prow.is-attention .k-iconcircle { color: var(--error); }
+.about-prow__badge { display: inline-flex; align-items: center; min-height: 26px; padding: 0 10px; border: var(--border) solid var(--error); border-radius: var(--r-pill); color: var(--error); font-size: var(--fs-min); font-weight: 600; }
+
+/* ---------- searchable picker in a sheet ---------- */
+.about-picker { display: grid; gap: 14px; padding-top: 4px; }
+.about-unsure, .about-list__row {
+  display: flex; align-items: center; gap: 12px; width: 100%; min-height: 56px; padding: 6px 14px 6px 8px;
+  border: var(--border) solid var(--line); border-radius: var(--r-tile); background: var(--surface); color: var(--ink);
+  text-align: left; line-height: 1.25; cursor: pointer;
+}
+.about-unsure { border-style: dashed; font-weight: 600; }
+.about-unsure > span:nth-child(2), .about-list__row > span:not(.k-iconcircle):not(.about-mark) { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.about-unsure.is-on, .about-list__row.is-on { border-style: solid; border-color: var(--gold); background: var(--gold-soft); font-weight: 600; }
+.about-unsure > svg, .about-list__row > svg { flex: none; color: var(--gold-text); }
+.about-list { display: grid; gap: 8px; }
+.about-list__row.is-add { border-style: dashed; color: var(--gold-text); font-weight: 600; }
+.about-picker__all { color: var(--muted); font-size: var(--fs-min); }
+.about-sheet__foot { display: flex; justify-content: center; margin-top: 10px; }
+
+/* ---------- add a photo / video (optional) and the added card ---------- */
+.about-addbtn {
+  display: flex; align-items: center; gap: 14px; width: 100%; min-height: 80px; padding: 12px 14px;
+  border: var(--border) dashed var(--gold); border-radius: var(--r-card); background: var(--surface); color: var(--ink);
+  text-align: left; cursor: pointer;
+}
+.about-addbtn__text { flex: 1; min-width: 0; display: grid; line-height: 1.3; }
+.about-addbtn__text strong { font-weight: 600; overflow-wrap: anywhere; }
+.about-addbtn__text small { color: var(--muted); font-size: var(--fs-min); }
+.about-added {
+  display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 12px 14px; padding: 12px 14px;
+  border: var(--border) solid var(--gold); border-radius: var(--r-card); background: var(--surface);
+}
+.about-added__thumb { position: relative; display: grid; place-items: center; width: 60px; height: 76px; padding: 6px; border-radius: 10px; background: var(--gold-soft); overflow: hidden; }
+.about-added__thumb.is-video { width: 96px; height: 72px; padding: 0; background: var(--camera-bg); }
+.about-added__play { position: absolute; right: 4px; bottom: 4px; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--camera-chip); color: var(--camera-ink); }
+.about-added__text { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; min-width: 0; line-height: 1.3; }
+.about-added__text > svg { flex: none; color: var(--gold-text); }
+.about-added__text strong { font-weight: 600; overflow-wrap: anywhere; }
+.about-added__text small { color: var(--muted); font-size: var(--fs-min); font-variant-numeric: tabular-nums; }
+.about-added__acts { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+
+/* ---------- certificate in the camera stand-in ---------- */
+.about-paper { display: block; width: 100%; height: 100%; }
+.about-paper__sheet { fill: var(--camera-ink); }
+.about-paper__line { fill: var(--camera-body); opacity: 0.5; }
+.about-paper__line.is-title { opacity: 1; }
+.about-paper__seal { fill: var(--camera-tilak); }
+.about-docguide { display: grid; place-items: center; width: min(46%, 220px); aspect-ratio: 4 / 5; padding: 7%; border: 2px dashed var(--camera-guide); border-radius: 12px; }
+.about-docguide .about-paper { transform: rotate(-3deg); }
+.about-camhint { max-width: 100%; padding: 4px 14px; border-radius: var(--r-pill); background: var(--camera-chip); color: var(--camera-ink); font-size: var(--fs-min); line-height: 1.3; }
+
+/* ---------- intro: the big mic ---------- */
+/* room for the listening rings (28px outside the button) is kept in every state: the label sits
+   8px past the outer ring, and nothing below moves when the mic is tapped */
+.about-mic { display: grid; justify-items: center; gap: 12px; padding-top: 30px; }
+.about-mic__label { margin-top: 24px; }
+.about-wave:not(.is-on) { visibility: hidden; }
+.about-wave:not(.is-on) i { animation: none; }
+.about-mic__btn {
+  position: relative; display: grid; place-items: center; width: 112px; height: 112px; padding: 0; border: 0; border-radius: 50%;
+  background: var(--grad-primary); color: var(--on-gold); box-shadow: var(--shadow-primary); cursor: pointer;
+  transition: box-shadow 0.3s, transform 0.2s;
+}
+.about-mic__btn:active { transform: scale(0.97); }
+.about-mic__btn.is-on { box-shadow: 0 0 0 6px var(--gold-halo), 0 0 32px var(--gold-glow); }
+.about-mic__rings { position: absolute; inset: 0; pointer-events: none; }
+.about-mic__rings i { position: absolute; inset: 0; border: 2px solid var(--gold); border-radius: 50%; opacity: 0; }
+.about-mic__btn.is-on .about-mic__rings i { inset: -14px; opacity: 0.55; animation: about-ring 1.6s ease-out infinite; }
+.about-mic__btn.is-on .about-mic__rings i + i { inset: -28px; opacity: 0.25; animation-delay: 0.5s; }
+@keyframes about-ring { from { transform: scale(0.82); opacity: 0.9; } }
+.about-mic__label { display: grid; text-align: center; font-weight: 600; font-size: var(--fs-lead); line-height: 1.25; }
+.about-mic__label > span { grid-area: 1 / 1; visibility: hidden; }
+.about-mic__label > span.is-on { visibility: visible; }
+.about-wave { display: flex; align-items: center; gap: 5px; height: 30px; }
+.about-wave i { width: 5px; height: 26px; border-radius: 3px; background: var(--gold); transform-origin: 50% 50%; animation: about-wave 0.9s ease-in-out infinite alternate; }
+.about-wave i:nth-child(2n) { height: 16px; animation-delay: 0.2s; }
+.about-wave i:nth-child(3n) { height: 22px; animation-delay: 0.35s; }
+@keyframes about-wave { from { transform: scaleY(0.35); } }
+.about-introbox { display: grid; gap: 4px; }
+.about-introbox .k-input--area { min-height: 104px; field-sizing: content; }
+.about-introbox .is-dictating .k-input { border-color: var(--gold); box-shadow: 0 0 0 3px var(--gold-ring); }
+.about-count { justify-self: end; color: var(--muted); font-size: var(--fs-min); font-variant-numeric: tabular-nums; }
+
+/* ---------- intro video ---------- */
+.about-vbar { display: flex; align-items: center; gap: 12px; }
+.about-vbar__track { flex: 1; height: 8px; border-radius: var(--r-pill); background: var(--gold-soft); overflow: hidden; }
+.about-vbar__track i { display: block; width: 40%; height: 100%; border-radius: inherit; background: var(--grad-progress); }
+.about-vbar__time { font-weight: 600; font-variant-numeric: tabular-nums; }
+.about-vhint { display: flex; align-items: center; gap: 8px; color: var(--muted); }
+.about-vhint > svg { flex: none; }
+
+.about-fixbtn { margin-top: 10px; }
+
+/* Malayalam words are long and never break inside a word: the dharma and sampradaya tiles go two
+   to a row (also from 760px, where they share half the width with the lineage) */
+.about-tiles.is-trad:lang(ml) { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.about-tiles.is-trad.is-four:lang(ml) .about-tile__label { font-size: var(--fs-body); }
+
+/* hover only where there is a real pointer: a phone keeps :hover after a tap, and a gold border means "chosen" */
+@media (hover: hover) {
+  .about-tile:hover { border-color: var(--gold); }
+  .about-year:hover { border-color: var(--gold); }
+  .about-photo:hover .about-photo__label { border-color: var(--gold); }
+  .about-prow:hover { background: var(--row-hover); }
+  .about-unsure:hover, .about-list__row:hover { border-color: var(--gold); }
+  .about-addbtn:hover { background: var(--row-hover); }
+  .about-mic__btn:hover { box-shadow: var(--shadow-primary-hover); }
+}
+
+/* two columns from 760px (photo beside the fields; dharma beside the lineage) */
+.about-cols, .about-col { display: grid; gap: 22px; min-width: 0; align-content: start; }
+
+/* ---------- 760px and wider ---------- */
+@container app (min-width: 760px) {
+  .about-cols { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 36px; align-items: start; }
+  .about-cols.is-photo { grid-template-columns: auto minmax(0, 1fr); gap: 32px; }
+  .about-cols.is-photo .about-photo { margin-top: 8px; }
+  .about-tiles.is-langs { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  /* the sampradaya tiles keep three to a row: from 760px they share half the width with the lineage */
+  .about-tiles.is-edu { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .about-tiles.is-common { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .about-years { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .about-photo__circle { width: 140px; height: 140px; }
+}

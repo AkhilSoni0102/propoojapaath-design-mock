@@ -1,0 +1,22 @@
+{
+  "name": "ppp-design-mock",
+  "private": true,
+  "version": "0.1.0",
+  "description": "ProPoojaPaath improved clickable mock (pandit site + admin portal) in the PPP_Mock look. Sample data only.",
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "shots": "node ../mockups/tools/mockshots.mjs"
+  },
+  "dependencies": {
+    "react": "18.3.1",
+    "react-dom": "18.3.1"
+  },
+  "devDependencies": {
+    "@types/react": "18.3.12",
+    "@types/react-dom": "18.3.1",
+    "esbuild": "0.24.0",
+    "typescript": "5.6.3"
+  }
+}

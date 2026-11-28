@@ -1,0 +1,330 @@
+/* Verify package: identity, device check, recitation, profile preview, submit.
+   Colours only through tokens (src/kit/tokens.css). Breakpoint: the app container at 760px.
+   Every animation's resting style is its final frame (keyframes say where things come from). */
+
+/* ============ shared ============ */
+.verify-id, .verify-dev, .verify-pvwrap, .verify-subwrap { flex: 1; display: flex; flex-direction: column; min-width: 0; }
+.verify-id .k-title, .verify-subwrap .k-title, .verify-dev .k-title, .verify-pvwrap .k-title { text-align: center; }
+.verify-center { text-align: center; }
+.verify-privacy { display: flex; align-items: flex-start; gap: 10px; color: var(--muted); font-size: var(--fs-min); line-height: 1.35; }
+.verify-privacy svg { flex: none; margin-top: 1px; color: var(--gold-text); }
+.verify-stackbtns { display: grid; gap: 10px; }
+.verify-seal { flex: none; display: inline-grid; place-items: center; border-radius: 50%; background: var(--grad-primary); color: var(--on-gold); box-shadow: 0 0 22px var(--gold-glow); animation: k-pop 0.5s var(--ease-bloom) both; }
+.verify-artstack { position: relative; display: inline-grid; }
+.verify-artstack__badge { position: absolute; right: -6px; bottom: -4px; }
+
+/* ============ identity ============ */
+.verify-picks { display: grid; gap: 14px; }
+.verify-pick { width: 100%; min-height: 92px; justify-content: flex-start; gap: 14px; padding: 12px 18px 12px 12px; text-align: start; }
+.verify-pick__art { flex: none; display: grid; place-items: center; }
+.verify-pick__text { flex: 1; min-width: 0; display: grid; gap: 2px; }
+.verify-pick__text strong { font-size: var(--fs-lead); line-height: 1.2; overflow-wrap: anywhere; }
+.verify-pick__text small { font-size: var(--fs-min); font-weight: 400; line-height: 1.25; }
+.verify-pick.k-btn--secondary { background: var(--surface); border-color: var(--gold); }
+.verify-pick.k-btn--secondary small { color: var(--muted); }
+.verify-pick > svg { flex: none; }
+
+.verify-gets { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 10px; }
+.verify-gets li { display: flex; align-items: center; gap: 10px; min-width: 0; padding: 10px 12px; border: var(--border) solid var(--line); border-radius: var(--r-tile); background: var(--surface); font-weight: 600; line-height: 1.2; overflow-wrap: anywhere; }
+
+.verify-standin { display: grid; gap: 12px; padding: 14px; border: 2px dashed var(--line); border-radius: var(--r-card); }
+.verify-standin__cap { display: flex; align-items: center; gap: 8px; color: var(--muted); font-size: var(--fs-min); }
+.verify-standin__cap svg { flex: none; }
+.verify-standin__body { display: grid; justify-items: center; gap: 16px; padding: 22px 12px; border-radius: var(--r-input); background: var(--surface); }
+
+.verify-person { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 14px; }
+.verify-person__text { flex: 1; min-width: 150px; display: grid; gap: 2px; }
+.verify-person__text strong { font-size: var(--fs-lead); line-height: 1.2; }
+.verify-person__text span { display: inline-flex; align-items: center; gap: 6px; }
+
+.verify-selfie { display: grid; gap: 16px; }
+.verify-selfie__cam { width: min(100%, 290px); margin-inline: auto; }
+.verify-selfie__cam .k-camera { max-width: none; }
+.verify-prompts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.verify-prompt { display: grid; justify-items: center; align-content: start; gap: 6px; padding: 10px 4px; border: var(--border) solid var(--line); border-radius: var(--r-tile); background: var(--surface); text-align: center; transition: border-color 0.3s, box-shadow 0.3s; }
+.verify-prompt.is-now { border-color: var(--gold); box-shadow: 0 0 0 4px var(--gold-halo); }
+.verify-prompt.is-done { border-color: var(--gold); }
+.verify-prompt__art { position: relative; display: inline-grid; }
+.verify-prompt__tick { position: absolute; right: -6px; bottom: -4px; display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--gold); color: var(--on-gold); }
+.verify-prompt__label { font-size: var(--fs-min); font-weight: 600; line-height: 1.2; overflow-wrap: anywhere; }
+
+.verify-doc { display: grid; gap: 16px; }
+.verify-doc__cam .k-camera { max-width: none; }
+.verify-doc__fit { padding: 4px 14px; border-radius: var(--r-pill); background: var(--camera-chip); color: var(--camera-ink); font-size: var(--fs-min); line-height: 1.3; }
+.verify-cardguide { display: grid; place-items: center; width: 76%; aspect-ratio: 1.586; padding: 5%; border: 2.5px dashed var(--maroon-gold); border-radius: 14px; }
+.verify-cardguide__card { position: relative; width: 100%; height: 100%; border-radius: 8px; background: var(--camera-chip); }
+.verify-cardguide__card i { position: absolute; border-radius: 4px; background: var(--camera-muted); opacity: 0.55; }
+.verify-cardguide__card i.is-photo { left: 8%; top: 18%; width: 24%; height: 64%; border-radius: 6px; }
+.verify-cardguide__card i.is-line { left: 40%; top: 30%; width: 50%; height: 10%; }
+.verify-cardguide__card i.is-line.is-short { top: 54%; width: 34%; }
+.verify-cardguide__card i.is-wide { left: 8%; top: 30%; width: 84%; height: 10%; }
+.verify-cardguide__card i.is-wide.is-short { top: 54%; width: 60%; }
+.verify-sides { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+.verify-side { display: flex; align-items: center; gap: 8px; min-height: var(--touch); padding: 6px 16px 6px 8px; border: var(--border) solid var(--line); border-radius: var(--r-pill); background: var(--surface); font-weight: 600; }
+.verify-side__card { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: var(--gold-soft); color: var(--ink); }
+.verify-side.is-now { border-color: var(--gold); box-shadow: 0 0 0 4px var(--gold-halo); }
+.verify-side.is-done .verify-side__card { background: var(--gold); color: var(--on-gold); }
+
+/* ============ microphone and camera check ============ */
+.verify-devs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.verify-devcard { display: grid; justify-items: center; gap: 8px; min-width: 0; padding: 16px 10px 14px; border: var(--border) solid var(--line); border-radius: var(--r-card); background: var(--surface); transition: border-color 0.3s, box-shadow 0.3s; }
+.verify-devcard.is-ok { border-color: var(--gold); box-shadow: 0 0 18px var(--gold-halo); }
+.verify-devcard.is-off { border-color: var(--gold); border-style: dashed; }
+.verify-devcard__pic { display: grid; place-items: center; width: 100%; height: 104px; }
+.verify-devcard__cam { display: block; width: 100%; max-width: 140px; }
+.verify-devcard__cam .k-camera { border-radius: 12px; }
+.verify-devcard__extra { display: grid; place-items: center; width: 100%; height: 30px; }
+.verify-devcard__name { display: flex; align-items: center; gap: 8px; min-width: 0; text-align: start; }
+.verify-devcard__name strong { display: block; line-height: 1.2; overflow-wrap: anywhere; }
+.verify-devcard__name small { display: block; color: var(--muted); font-size: var(--fs-min); line-height: 1.2; }
+.verify-devcard__mark { flex: none; display: grid; place-items: center; width: 32px; height: 32px; border: 2px solid var(--line); border-radius: 50%; color: var(--gold-text); }
+.verify-devcard.is-ok .verify-devcard__mark { border-color: var(--gold); background: var(--gold); color: var(--on-gold); animation: k-pop 0.4s var(--ease-bloom) both; }
+.verify-devcard.is-busy .verify-devcard__mark { border-color: var(--surface); }
+.verify-devcard.is-off .verify-devcard__mark { border-color: var(--gold); }
+
+.verify-level { display: flex; align-items: flex-end; gap: 4px; height: 28px; }
+.verify-level i { width: 6px; height: calc(5px + 23px * var(--h)); border-radius: 3px; background: var(--line); transform-origin: 50% 100%; }
+.verify-level:not(.is-live) i { height: 5px; }
+.verify-level.is-live i { background: var(--gold); animation: verify-level 0.8s ease-in-out calc(var(--i) * -0.17s) infinite alternate; }
+@keyframes verify-level { from { transform: scaleY(0.3); } }
+
+.verify-howto { display: grid; gap: 14px; padding: 16px; border: var(--border) solid var(--gold); border-radius: var(--r-card); background: var(--surface); }
+.verify-howto__title { font-size: var(--fs-lead); line-height: 1.25; text-align: center; }
+.verify-howto__steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.verify-howto__steps li { display: grid; justify-items: center; align-content: start; gap: 8px; font-size: var(--fs-min); font-weight: 600; line-height: 1.2; text-align: center; overflow-wrap: anywhere; }
+.verify-howto__pic { position: relative; display: grid; place-items: center; width: 60px; height: 60px; border-radius: 50%; background: var(--gold-soft); color: var(--ink); }
+.verify-howto__pic b { position: absolute; left: -4px; top: -4px; display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--gold); color: var(--on-gold); font-size: var(--fs-min); line-height: 1; }
+
+/* platforms (P-24): the DigiLocker page in the apps' in-app browser, under its system bar */
+/* the system bar itself starts below the status bar (mock/system.css), on the page's own --bg */
+.verify-inapp { min-height: 100%; }
+.verify-inapp__page { flex: 1; display: grid; align-content: center; width: 100%; max-width: 620px; margin: 0 auto; padding: 20px var(--gutter-r) calc(24px + var(--safe-bottom)) var(--gutter-l); }
+
+/* platforms (P-22): the camera picture with a lock (no camera), the note under it, the Safari "aA" glyph */
+.verify-devcard__locked { position: relative; display: inline-grid; }
+.verify-devcard__lock { position: absolute; right: -2px; bottom: 2px; display: grid; place-items: center; width: 40px; height: 40px; border: 2px solid var(--gold); border-radius: 50%; background: var(--surface); color: var(--gold-text); }
+.verify-devnote { display: flex; align-items: flex-start; gap: 12px; padding: 14px 16px; border: var(--border) solid var(--gold); border-radius: var(--r-card); background: var(--surface); font-weight: 600; line-height: 1.35; overflow-wrap: anywhere; }
+.verify-devnote svg { flex: none; color: var(--gold-text); }
+.verify-howto__glyph { font-family: var(--font-body); font-size: 22px; font-weight: 700; line-height: 1; letter-spacing: 0.02em; }
+
+/* ============ recitation: one layout that fills the screen and never shifts ============ */
+.verify-recite { flex: 1; display: flex; flex-direction: column; min-height: 0; }
+.verify-rshell { min-height: 0; }
+/* the recitation never scrolls: the bar needs no backing, so the lit puja ring's glow is never cut */
+.verify-rshell > .k-stepshell__bar { position: relative; background: transparent; z-index: 1; padding-top: calc(8px + var(--safe-top)); }
+@container app (min-width: 760px) { .verify-rshell > .k-stepshell__bar { padding-top: calc(18px + var(--safe-top)); } }
+.verify-r__head { position: relative; z-index: 2; }
+.verify-r { flex: 1; display: flex; flex-direction: column; gap: 10px; min-height: 0; padding: 2px 0 max(20px, calc(14px + var(--safe-bottom))); }
+.verify-r__head { flex: none; display: flex; align-items: center; gap: 14px; min-height: 64px; padding-left: 4px; }
+.verify-r__name { flex: 1; min-width: 0; font-family: var(--font-display); font-weight: 400; font-size: clamp(22px, 6.2cqw, 28px); line-height: 1.15; overflow-wrap: anywhere; text-wrap: balance; }
+.verify-r__stage { flex: 1 1 0; min-height: 220px; display: grid; place-items: center; container-type: size; }
+.verify-r__frame { width: min(100cqw, 75cqh); }
+.verify-r__frame .k-camera { max-width: none; width: 100%; }
+.verify-r__slot { flex: none; display: grid; place-items: center; height: 84px; }
+.verify-r__actions { flex: none; display: grid; align-items: center; height: 64px; }
+
+.verify-r__one { min-height: 58px; font-size: var(--fs-lead); }
+.verify-r__two { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 10px; }
+.verify-r__two .k-btn { min-height: 58px; }
+.verify-r__three { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.25fr); gap: 8px; }
+.verify-r__col { flex-direction: column; gap: 2px; min-height: 64px; max-height: 64px; padding: 4px 6px; font-size: var(--fs-min); line-height: 1.1; }
+/* labels wrap only between words (never inside one), condensed where the script's font allows */
+.verify-r__col, .verify-r__col .k-btn__labels, .verify-r__col .k-btn__labels > span { overflow-wrap: normal; word-break: normal; hyphens: none; font-stretch: 85%; }
+.verify-r__later { min-height: var(--touch); font-size: var(--fs-lead); }
+
+/* inside the frame */
+.verify-r__reveal { position: relative; display: grid; justify-items: center; gap: 4px; max-width: 94%; padding: 12px 18px 14px; border-radius: var(--r-card); background: var(--camera-chip); }
+.verify-r__cap { color: var(--camera-muted); font-size: var(--fs-min); line-height: 1.2; }
+.verify-r__shloka { font-family: var(--font-display); font-weight: 400; font-size: clamp(24px, 8.5cqw, 36px); line-height: 1.15; color: var(--camera-ink); overflow-wrap: anywhere; text-wrap: balance; }
+.verify-r__num { position: absolute; left: 50%; bottom: calc(100% + 6px); translate: -50% 0; font-family: var(--font-display); font-size: clamp(72px, 24cqw, 112px); line-height: 1; color: var(--maroon-gold); text-shadow: 0 0 26px var(--gold-glow); animation: verify-count 0.9s var(--ease) both; }
+@keyframes verify-count { from { opacity: 0; scale: 1.6; } }
+.verify-recite[data-state="recording"] .verify-r__reveal { box-shadow: 0 0 0 1.5px var(--maroon-gold); }
+/* the shloka-name plate sits on his chest, below the face, never across it */
+.verify-recite[data-state="recording"] .k-camera__overlay,
+.verify-recite[data-state="countdown"] .k-camera__overlay { align-content: end; padding-bottom: 7%; }
+
+.verify-r__play { display: grid; place-items: center; width: 92px; height: 92px; border: 2px solid var(--maroon-gold); border-radius: 50%; background: var(--camera-chip); color: var(--camera-ink); cursor: pointer; }
+.verify-r__play.is-on { box-shadow: 0 0 0 8px var(--gold-halo); }
+
+.verify-r__bloom { display: grid; justify-items: center; gap: 6px; cursor: pointer; }
+.verify-r__bloom .lr__mark { margin-bottom: 4px; }
+.verify-r__won { display: inline-flex; align-items: center; gap: 10px; font-family: var(--font-display); font-size: clamp(26px, 9cqw, 34px); line-height: 1.1; color: var(--maroon-gold); animation: verify-fade 0.6s var(--ease) 2s both; }
+/* a long word (Malayalam "verified") never runs out of the frame: the tick goes above it when they do not fit */
+.verify-r__won { flex-wrap: wrap; justify-content: center; row-gap: 8px; max-width: 100%; padding-inline: 8px; text-align: center; }
+:lang(ml) .verify-r__won { font-size: clamp(20px, 6.6cqw, 28px); }
+.verify-r__tick { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--grad-primary); color: var(--on-gold); box-shadow: 0 0 20px var(--gold-glow); animation: k-pop 0.5s var(--ease-bloom) 1.9s both; }
+@keyframes verify-fade { from { opacity: 0; transform: translateY(8px); } }
+.verify-r__bloom.is-skipped, .verify-r__bloom.is-skipped *, .verify-r__bloom.is-skipped *::before, .verify-r__bloom.is-skipped *::after { animation: none !important; }
+
+.verify-r__note { display: grid; justify-items: center; gap: 12px; }
+.verify-r__note strong { max-width: 15em; color: var(--camera-ink); font-size: var(--fs-lead); line-height: 1.3; }
+/* interrupted: the puja's picture scales with the stage so the line always fits inside the frame */
+.verify-r__pujapic { display: grid; place-items: center; }
+.verify-r__pujapic svg { width: clamp(60px, 24cqh, 104px); height: auto; }
+.verify-r__note.is-stopped { max-width: 92%; text-align: center; }
+.verify-r__headset { display: grid; place-items: center; width: 104px; height: 104px; border-radius: 50%; background: var(--art-bg); color: var(--art-maroon); }
+
+/* the slot under the frame */
+.verify-r__line { display: flex; align-items: center; gap: 10px; color: var(--ink); font-size: var(--fs-lead); font-weight: 600; line-height: 1.25; text-align: center; }
+.verify-r__line svg { flex: none; color: var(--gold-text); }
+.verify-r__secs { display: flex; align-items: center; gap: 14px; font-family: var(--font-display); font-size: 46px; line-height: 1; font-variant-numeric: tabular-nums; }
+.verify-r__dot { width: 16px; height: 16px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 0 6px var(--gold-halo); animation: k-now 1.4s ease-in-out infinite alternate; }
+.verify-r__rings { display: flex; justify-content: center; gap: 12px; }
+.verify-r__team { display: flex; align-items: center; gap: 12px; width: 100%; padding: 12px 16px; border: var(--border) solid var(--gold); border-radius: var(--r-card); background: var(--surface); }
+.verify-r__team strong { display: block; font-family: var(--font-display); font-weight: 400; font-size: var(--fs-card-title); line-height: 1.2; }
+.verify-r__team small { display: block; color: var(--muted); font-size: var(--fs-small); line-height: 1.3; }
+.verify-r__slot .k-tries { gap: 14px; }
+.verify-r__slot .k-tries i { width: 52px; height: 52px; }
+.verify-r__slot .k-tries svg { width: 30px; height: 30px; }
+
+@container app (min-width: 760px) {
+  .verify-rshell { max-width: 1040px; }
+  .verify-r {
+    display: grid; column-gap: 48px; row-gap: 14px; padding-top: 10px;
+    grid-template-columns: minmax(0, 1fr) minmax(300px, 380px);
+    grid-template-rows: minmax(0, 1fr) auto auto auto minmax(0, 1fr);
+    grid-template-areas: "stage ." "stage head" "stage slot" "stage actions" "stage .";
+  }
+  .verify-r__stage { grid-area: stage; min-height: 0; }
+  .verify-r__head { grid-area: head; }
+  .verify-r__slot { grid-area: slot; justify-items: start; }
+  .verify-r__actions { grid-area: actions; }
+  .verify-r__name { font-size: 30px; }
+}
+
+/* small phones (320x640 Android, iPhone SE, the visible area of a phone browser): tighter gaps so the
+   camera frame keeps 220px or more; the fixed slot and action row (and so the gold button) do not move */
+:where(:root[data-fit~="h700"]) .verify-r { gap: 6px; padding-bottom: max(20px, calc(8px + var(--safe-bottom))); }
+/* very short screens (620px or less: Android 320x640 and the iPhone SE with the mock bar showing): the whole
+   recitation fits the screen and the gold button sits above the system keys; the frame keeps about 170px of
+   width (the h620 block at the end of this file takes the height from elsewhere) */
+:where(:root[data-fit~="h620"]) .verify-r__stage { min-height: 196px; }
+:where(:root[data-fit~="h620"]) .verify-r__head { min-height: 56px; }
+/* a narrow phone: the team card drops its icon circle so the two lines fit the fixed slot; the device
+   cards put their mark above the name, so "Microphone" never breaks inside the word */
+@container app (max-width: 359px) {
+  .verify-devcard__name { flex-direction: column; gap: 4px; text-align: center; }
+  .verify-devcard__name strong { overflow-wrap: normal; }
+  .verify-r__team { padding: 10px 14px; }
+  .verify-r__team .k-iconcircle { display: none; }
+}
+/* the shloka name is sized by the FRAME (whose width is min(100cqw, 75cqh) of the stage), so on a short
+   phone, where the frame is narrower than the stage, "Shantakaram" stays one word; a name never breaks
+   inside a word unless one word alone is wider than the plate */
+.verify-r__shloka { font-size: clamp(20px, min(8.5cqw, 6.2cqh), 36px); overflow-wrap: break-word; }
+.verify-r__reveal { padding-inline: clamp(10px, 4.5cqh, 18px); }
+.verify-r__note strong { text-wrap: balance; }
+
+/* Malayalam's longer words (two lines on a narrow phone): a slightly smaller label and a 70px row, the
+   same in every state, so the gold button stays put */
+.verify-r__one:lang(ml) { font-size: var(--fs-body); }
+.verify-r__actions:lang(ml) { height: 70px; }
+
+/* ============ profile preview ============ */
+.verify-pv { display: grid; gap: 16px; }
+.verify-pv__head { display: flex; align-items: flex-start; gap: 14px; }
+.verify-pv__who { flex: 1; min-width: 0; display: grid; justify-items: start; gap: 4px; }
+.verify-pv__name { font-family: var(--font-display); font-weight: 400; font-size: var(--fs-banner-title); line-height: 1.2; overflow-wrap: anywhere; }
+.verify-pv__who > span { display: inline-flex; align-items: center; gap: 6px; }
+.verify-pv__facts { display: grid; gap: 8px; }
+.verify-pv__facts li { display: flex; align-items: center; gap: 10px; line-height: 1.3; overflow-wrap: anywhere; }
+.verify-pv__facts svg { flex: none; color: var(--gold-text); }
+.verify-pv__part { display: grid; gap: 10px; padding-top: 12px; border-top: 1px solid var(--line); }
+.verify-pv__parthead { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.verify-pv__intro { padding-left: 12px; border-left: 3px solid var(--gold); text-wrap: pretty; }
+.verify-pv__rings { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 14px 8px; justify-items: center; text-align: center; }
+.verify-pv__areas { display: flex; flex-wrap: wrap; gap: 8px; }
+.verify-pv__areas li { display: inline-flex; align-items: center; gap: 6px; padding: 6px 14px 6px 10px; border: var(--border) solid var(--line); border-radius: var(--r-pill); line-height: 1.3; }
+.verify-pv__areas svg { flex: none; color: var(--gold-text); }
+
+/* ============ submit ============ */
+.verify-rule { display: grid; gap: 12px; }
+.verify-rule__row { display: flex; align-items: center; gap: 14px; min-height: 88px; padding: 12px 16px; border: var(--border) solid var(--line); border-radius: var(--r-card); background: var(--surface); }
+.verify-rule__row.is-done { border-color: var(--gold); }
+.verify-rule__pic { flex: none; display: grid; place-items: center; width: 68px; }
+.verify-rule__label { flex: 1; min-width: 0; font-size: var(--fs-lead); line-height: 1.25; overflow-wrap: anywhere; }
+/* a long label (Malayalam at 320) never shrinks to a letter column: the "Do now" button moves under it */
+.verify-rule__row { flex-wrap: wrap; row-gap: 8px; }
+.verify-rule__label { flex: 1 1 72px; overflow-wrap: break-word; }
+.verify-rule__row > .k-btn { margin-left: auto; }
+.verify-rule__mark { flex: none; display: inline-grid; }
+
+.verify-moment { flex: 1; display: flex; flex-direction: column; min-height: 0; }
+.verify-moment__foot { display: grid; justify-items: center; padding: 8px var(--gutter-r) calc(24px + var(--safe-bottom)) var(--gutter-l); }
+.verify-ask { flex: 1; display: flex; flex-direction: column; width: 100%; max-width: 560px; margin: 0 auto; padding: calc(20px + var(--safe-top)) var(--gutter-r) calc(24px + var(--safe-bottom)) var(--gutter-l); }
+.verify-ask__body { flex: 1; display: grid; justify-items: center; align-content: center; gap: 14px; text-align: center; }
+.verify-ask__foot { margin-top: 18px; }
+
+/* recitation refinements */
+.verify-r__head .k-pujaring.is-compact, .verify-r__rings .k-pujaring.is-compact { padding: 6px; }
+.verify-r__frame .k-camera.is-dim .k-camera__scene { opacity: 0.2; }
+.verify-r__secs { font-family: var(--font-body); font-weight: 600; font-size: 42px; }
+
+/* moments inside the step shell sit in the middle of the free space */
+.verify-id:is([data-state="choose"], [data-state="being-checked"], [data-state="verified"], [data-state="not-verified"], [data-state="digilocker-done"]) .k-stepshell__body { margin-block: auto; }
+/* the step bar stays at the top while the body sits in the middle of the free space */
+.verify-id[data-state="choose"] .k-stepshell__body { padding-bottom: 56px; }
+.verify-devcard__pic { height: 128px; }
+.verify-devcard__cam { max-width: 150px; }
+.verify-dev:is([data-state="blocked"], [data-state="blocked-safari"]) .verify-devcard { padding-block: 12px; }
+.verify-dev:is([data-state="blocked"], [data-state="blocked-safari"]) .verify-devcard__pic { height: 68px; }
+.verify-dev:is([data-state="blocked"], [data-state="blocked-safari"]) .verify-devcard__extra { display: none; }
+.verify-rule__pic .k-pujaring.is-compact { padding: 0; }
+/* room around the frame for its gold ring and glow; the waiting mandala scales with the frame */
+.verify-r__frame { width: min(100cqw - 28px, 75cqh - 21px); }
+.verify-r__frame .k-camera.is-dim .k-camera__scene { opacity: 0.1; }
+/* one frame in every state: the same gold border and soft-gold ring; only the inside changes */
+.verify-r__frame .k-camera { box-shadow: 0 0 0 3px var(--maroon-gold), 0 0 0 10px var(--gold-halo); }
+.verify-r__frame .k-camera.is-verified { box-shadow: 0 0 0 3px var(--maroon-gold), 0 0 0 10px var(--gold-halo), 0 0 26px var(--gold-glow); }
+/* the drawn pandit shows only while he is in front of the camera (ready, recording, review);
+   in every other state the whole figure goes together, so no thread or bead is left floating */
+.verify-recite:not([data-state="ready"]):not([data-state="recording"]):not([data-state="review"]) .verify-r__frame .k-camera__scene { opacity: 0; }
+/* the shloka-name plate is solid: nothing of the drawing shows through the name */
+.verify-r__reveal { background: var(--camera-plate); }
+.verify-r__slot > .k-btn.is-block { width: 100%; }
+
+/* fit on one screen: selfie, ID photo; the preview card in two columns on a computer */
+.verify-selfie__cam { width: min(100%, 236px); }
+.verify-doc__cam { width: 100%; max-width: 420px; margin-inline: auto; }
+.verify-pv__col { display: grid; gap: 16px; align-content: start; min-width: 0; }
+@container app (min-width: 760px) {
+  .verify-pv { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 32px; align-items: start; }
+  .verify-pv__col + .verify-pv__col > .verify-pv__part:first-child { padding-top: 0; border-top: 0; }
+  .verify-selfie { grid-template-columns: 260px minmax(0, 1fr); align-items: center; column-gap: 24px; }
+  .verify-selfie__cam { width: 260px; }
+  .verify-prompts { grid-template-columns: 1fr; }
+  .verify-prompt { grid-template-columns: auto minmax(0, 1fr); justify-items: start; align-items: center; text-align: start; padding: 8px 14px; }
+}
+
+/* r3: the plain bar outside sign-up (back, the puja ring and name, speaker) */
+.verify-rshell.is-plain > .k-stepshell__bar { min-height: calc(72px + var(--safe-top)); }
+.verify-r__head.is-bar { flex: 1; min-width: 0; min-height: 0; padding-left: 0; gap: 10px; }
+.verify-r__head.is-bar .k-pujaring.is-compact { padding: 4px; }
+.verify-r__head.is-bar .verify-r__name { font-size: clamp(21px, 5.6cqw, 26px); }
+/* the level bar beside the timer while recording */
+.verify-r__level { display: inline-flex; align-items: center; gap: 4px; height: 36px; margin-left: 4px; }
+.verify-r__level i { width: 5px; height: 100%; border-radius: 3px; background: var(--gold); transform: scaleY(var(--h)); transform-origin: 50% 50%; animation: verify-level 0.7s ease-in-out var(--d) infinite alternate; }
+@keyframes verify-level { from { transform: scaleY(calc(var(--h) * 0.35)); } }
+/* verified: "Later" is a quiet link in the slot; the gold button never leaves the action row */
+.verify-r__slot > .verify-r__later { min-height: var(--touch); color: var(--muted); }
+/* the submitted moment: the full-width gold pill, kept at the bottom in the safe area */
+.verify-moment__foot { justify-items: stretch; width: 100%; max-width: 460px; margin-inline: auto; }
+@container app (min-width: 760px) { .verify-moment__foot { max-width: 360px; } }
+
+/* very short screens (h620: Android 320x640 and the iPhone SE with the mock bar showing). The camera frame keeps
+   about 170px of width, so everything inside it (the shloka name, the result lines, the kalash, the icons) is
+   whole; the height comes from the bar's padding, the puja row, the gaps, the slot (its tallest content, the team
+   card, is 66px) and the bottom padding, never from the frame. The gold button still ends above the system keys
+   (and 20px or more above the SE's bottom edge). */
+:where(:root[data-fit~="h620"]) .verify-rshell > .k-stepshell__bar { padding-top: calc(4px + var(--safe-top)); padding-bottom: 0; }
+:where(:root[data-fit~="h620"]) .verify-r { gap: 4px; padding-top: 0; padding-bottom: max(20px, calc(4px + var(--safe-bottom))); }
+:where(:root[data-fit~="h620"]) .verify-r__head:not(.is-bar) { min-height: 48px; }
+:where(:root[data-fit~="h620"]) .verify-r__head:not(.is-bar) .k-pujaring { zoom: 0.75; }
+:where(:root[data-fit~="h620"]) .verify-r__slot { height: 68px; }
+/* inside the frame: less padding, smaller pictures, and the plate may use the frame's whole width */
+:where(:root[data-fit~="h620"]) .verify-r__frame .k-camera__overlay { padding: 12px; gap: 8px; }
+:where(:root[data-fit~="h620"]) .verify-r__reveal { max-width: 100%; }
+:where(:root[data-fit~="h620"]) .verify-r__note { gap: 8px; }
+:where(:root[data-fit~="h620"]) .verify-r__note strong { overflow-wrap: break-word; }
+:where(:root[data-fit~="h620"]) .verify-r__headset { width: 80px; height: 80px; }
+:where(:root[data-fit~="h620"]) .verify-r__note > svg { width: 80px; height: 80px; }

@@ -1,0 +1,91 @@
+/* The device frame (src/mock/DeviceFrame.tsx): mock chrome for the Android and iOS apps.
+   Colours: tokens only. System glyphs use var(--ink) (dark brown on cream, cream on maroon), over a
+   transparent bar, so the screen's own background runs edge to edge behind them. No grey or black
+   bars and no contrast scrim. The safe areas themselves live in tokens.css. */
+
+:root[data-platform="android"][data-device="buttons"] { --frame-w: 360px; --frame-r: 24px; }
+:root[data-platform="android"][data-device="gesture"] { --frame-w: 412px; --frame-r: 28px; }
+:root[data-platform="ios"][data-device="se"] { --frame-w: 375px; --frame-r: 0px; }
+:root[data-platform="ios"][data-device="notch"] { --frame-w: 390px; --frame-r: 47px; }
+:root[data-platform="ios"][data-device="island"] { --frame-w: 430px; --frame-r: 55px; }
+
+/* The column: exactly the device's width (or the window, when that is narrower), at least the height of the
+   window BELOW the mock bar (--mb-h, set by src/mock/MockBar.tsx; 0px when the bar is hidden). So with the bar
+   showing, at scroll 0 the column's bottom is the window's bottom and the fixed keys, handle and home indicator
+   lie over its own last --safe-bottom pixels, exactly as with the bar hidden. The window still scrolls (the bar
+   scrolls away); the column is not a scroll container. */
+.pf {
+  position: relative; flex: 1 0 auto; display: flex; flex-direction: column;
+  width: min(var(--frame-w), 100%); min-height: calc(100dvh - var(--mb-h, 0px)); margin: 0 auto; background: var(--bg);
+}
+.pf > .k-app { flex: 1 0 auto; }
+/* A computer (window wider than the device): neutral backdrop, a 1px outline and the device's corners. */
+body:has(.pf.is-bezel) { background: var(--mock-bg); }
+.pf.is-bezel { border-radius: var(--frame-r); box-shadow: 0 0 0 1px var(--mock-line); overflow: clip; }
+
+/* Fixed system pieces sit over the device's screen, centred like the column. */
+.pf-nav, .pf-home, .pf-overlay { position: fixed; left: 50%; width: min(var(--frame-w), 100%); transform: translateX(-50%); }
+/* the device's screen: from under the part of the mock bar still on screen (--mb-vis) to the window's bottom */
+.pf-overlay { top: var(--mb-vis, 0px); bottom: 0; right: auto; z-index: 50; }
+.pf.is-bezel .pf-overlay { border-radius: var(--frame-r); overflow: hidden; }
+
+/* ---------- status bar: zero height in the flow, a strip var(--safe-top) tall above everything ---------- */
+.pf-status { position: sticky; top: 0; z-index: 70; flex: none; height: 0; pointer-events: none; }
+.pf-status__strip {
+  position: absolute; left: 0; right: 0; top: 0; height: var(--safe-top);
+  display: flex; align-items: center; gap: 8px; padding: 0 16px;
+  color: var(--ink); fill: currentColor; font: 600 15px/1 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-variant-numeric: tabular-nums; letter-spacing: 0.01em;
+}
+/* an in-app browser (Android Custom Tab, iOS Safari view) tints the status bar to its toolbar's neutral colour
+   (not the kit gallery's sample of the bar, which sits mid-page) */
+.pf:has(.sys-browser:not(.kit-demo--frame > .sys-browser)) .pf-status__strip { background: var(--mock-field); color: var(--mock-ink); }
+/* the iOS QuickType keypad is dark in both themes: the home indicator over it is drawn light */
+:root:has(.sys-kbd) .pf-home { background: var(--mock-ink); }
+/* the #art gallery's maroon page (mock only) runs under the status bar: its glyphs go light, as a real app's
+   StatusBar style does over a dark surface */
+:root:has(.art-gal.is-maroon) .pf-status__strip, :root:has(.art-gal.is-maroon) .pf-nav { color: var(--maroon-ink); }
+:root:has(.art-gal.is-maroon) .pf-home { background: var(--maroon-ink); }
+.pf-status__time { flex: none; }
+.pf-status__side { flex: 1; display: flex; align-items: center; gap: 5px; }
+.pf-status__side.is-end { justify-content: flex-end; }
+.pf-status__gap { width: 2px; }
+.pf-glyph { flex: none; display: block; fill: currentColor; }
+.pf-glyph__line { fill: none; stroke: currentColor; stroke-width: 1.5; }
+.pf-glyph.is-battery .pf-glyph__line { stroke-opacity: 0.5; }
+
+/* Android: 24px, time left, icons right */
+.pf-status--android-buttons, .pf-status--android-gesture { padding: 0 14px 0 18px; }
+.pf-status--android-buttons .pf-status__side, .pf-status--android-gesture .pf-status__side { gap: 6px; }
+.pf-status--android-buttons .pf-glyph, .pf-status--android-gesture .pf-glyph { transform: scale(0.9); }
+
+/* iPhone with a cut-out: the clock and the icons sit either side of it, centred in the top band */
+.pf-status--ios-notch, .pf-status--ios-island { padding: 0 28px 0 34px; font-size: 17px; }
+.pf-status--ios-notch .pf-status__time, .pf-status--ios-island .pf-status__time { width: 72px; text-align: center; }
+.pf-status--ios-notch { align-items: flex-start; padding-top: 16px; }
+.pf-status--ios-island { align-items: flex-start; padding-top: 21px; }
+/* iPhone SE: 20px, no cut-out; signal and wifi left, the clock centred, battery right */
+.pf-status--ios-se { padding: 0 8px; }
+
+.pf-cutout { position: absolute; left: 50%; transform: translateX(-50%); background: var(--frame-cutout); }
+.pf-cutout.is-notch { top: 0; width: 162px; height: 32px; border-radius: 0 0 20px 20px; }
+.pf-cutout.is-island { top: 11px; width: 126px; height: 37px; border-radius: var(--r-pill); }
+
+/* ---------- Android navigation bar ---------- */
+.pf-nav { bottom: 0; z-index: 70; height: var(--safe-bottom); display: flex; align-items: center; justify-content: space-evenly; color: var(--ink); }
+.pf.is-bezel .pf-nav { border-radius: 0 0 var(--frame-r) var(--frame-r); }
+.pf-nav.is-gesture { pointer-events: none; justify-content: center; }
+.pf-nav__handle { width: 108px; height: 4px; border-radius: var(--r-pill); background: currentColor; opacity: 0.45; }
+.pf-nav__key {
+  display: grid; place-items: center; width: var(--touch); height: var(--touch); padding: 0;
+  border: 0; border-radius: 50%; background: none; color: inherit; cursor: pointer; opacity: 0.85;
+}
+.pf-nav__key.is-still { cursor: default; }
+/* a bottom-docked system stand-in (SMS consent, share sheet) sits under the keys: draw them in the
+   stand-in's own light foreground, as the phone does over a dark sheet (both themes) */
+.pf:has(.pf-overlay .sys-modal.is-bottom) .pf-nav { color: var(--mock-ink); }
+.pf:has(.pf-overlay .sys-modal.is-bottom) .pf-home { background: var(--mock-ink); }
+.pf-nav__key:focus-visible { outline: 2px solid var(--gold); outline-offset: -2px; }
+
+/* ---------- iPhone home indicator: over the tabs and footers; content ends above it (--safe-bottom) ---------- */
+.pf-home { bottom: 8px; z-index: 70; width: 134px; height: 5px; border-radius: var(--r-pill); background: var(--ink); pointer-events: none; }

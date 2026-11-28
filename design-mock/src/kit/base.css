@@ -1,0 +1,73 @@
+/* Base: page, typography, focus, motion switches. Colours come only from tokens.css. */
+
+html, body { height: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  overflow-x: hidden;
+}
+#root { min-height: 100%; display: flex; flex-direction: column; }
+*, *::before, *::after { box-sizing: border-box; }
+img, svg { max-width: 100%; }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { -webkit-tap-highlight-color: transparent; }
+:where(h1, h2, h3, h4, p, ul, ol, dl, figure) { margin: 0; }
+:where(ul, ol) { padding: 0; list-style: none; }
+
+.k-title {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: var(--fs-title);
+  line-height: var(--lh-title);
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+.k-h2 { font-family: var(--font-body); font-size: 16.5px; font-weight: 600; color: var(--muted); }
+.k-h2--display { font-family: var(--font-display); font-weight: 400; font-size: 24px; color: var(--ink); }
+.k-section { color: var(--muted); font-size: var(--fs-min); }
+.k-intro { color: var(--muted); text-wrap: pretty; }
+.k-muted { color: var(--muted); }
+.k-small { font-size: var(--fs-min); }
+.k-strong { font-weight: 600; }
+.k-sr {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip-path: inset(50%); white-space: nowrap;
+}
+.k-center { text-align: center; }
+.k-stack { display: grid; gap: var(--sp-3); }
+.k-stack--lg { display: grid; gap: var(--sp-5); }
+.k-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-3); }
+.k-grow { flex: 1; min-width: 0; }
+
+/* Focus: gold border plus a soft gold ring, always visible on keyboard focus. */
+:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+
+/* A screen fades and rises slightly on entry. */
+.k-enter { animation: k-in 0.45s var(--ease) both; }
+@keyframes k-in { from { opacity: 0; transform: translateY(14px); } }
+@keyframes k-fade { from { opacity: 0; } }
+@keyframes k-turn { to { rotate: 360deg; } }
+@keyframes k-breathe { from { opacity: 0.75; transform: scale(0.92); } to { opacity: 1; transform: scale(1.08); } }
+@keyframes k-twinkle { from { opacity: 1; } to { opacity: 0.15; } }
+@keyframes k-pulse { 0% { opacity: 0; transform: scale(0.6); } 30% { opacity: 1; } 100% { opacity: 0; transform: scale(2.6); } }
+@keyframes k-pulse-ring { 0% { opacity: 0.9; transform: scale(0.8); } 100% { opacity: 0; transform: scale(2.1); } }
+@keyframes k-now { from { box-shadow: 0 0 0 5px var(--gold-halo); } to { box-shadow: 0 0 0 9px var(--gold-halo-far); } }
+@keyframes k-swing { 20% { transform: rotate(16deg); } 45% { transform: rotate(-13deg); } 70% { transform: rotate(7deg); } }
+@keyframes k-pop { from { transform: scale(0.3); } }
+@keyframes k-blink { 50% { opacity: 0.2; } }
+
+/* Reduced motion, and settle() from the test hook: every element's resting style is its final
+   frame (keyframes only say where things come from), so switching animation off shows the end. */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+html.is-settled *, html.is-settled *::before, html.is-settled *::after {
+  animation: none !important;
+  transition: none !important;
+}

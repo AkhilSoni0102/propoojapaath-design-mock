@@ -1,0 +1,227 @@
+/* Start package: reveal, language list, welcome, sign-in, code, Google link, consent.
+   Colours only through tokens (src/kit/tokens.css). Breakpoint: @container app (min-width: 760px). */
+
+.start-page { flex: 1; display: flex; flex-direction: column; min-width: 0; background: var(--bg); }
+
+/* the bar: back (or logo), name, globe */
+.start-top {
+  display: flex; align-items: center; gap: 10px; min-height: var(--bar-h);
+  padding: calc(8px + var(--safe-top)) var(--gutter-r) 8px var(--gutter-l);
+}
+.start-top__name { min-width: 0; font-family: var(--font-display); font-size: 20px; line-height: 1.15; overflow-wrap: anywhere; }
+
+/* one centred column */
+.start-body {
+  flex: 1; display: flex; flex-direction: column; width: 100%; max-width: 460px; margin: 0 auto;
+  padding: 4px var(--gutter-r) calc(28px + var(--safe-bottom)) var(--gutter-l); text-align: center;
+}
+.start-body.is-wide { max-width: 560px; }
+.start-enter { animation: start-fade 0.6s ease 0.2s both; }
+@keyframes start-fade { from { opacity: 0; } }
+
+.start-hero { display: grid; place-items: center; min-height: 128px; margin: 4px 0 10px; }
+.start-hero--mandala { min-height: 0; margin: 8px 0 18px; }
+.start-hero--lang { min-height: 0; margin: calc(18px + var(--safe-top)) 0 10px; }
+.start-slot { display: inline-grid; place-items: center; }
+.start-awaiting { visibility: hidden; }
+
+.start-head { display: grid; justify-items: center; gap: 6px; }
+.start-head__row { display: flex; align-items: center; justify-content: center; gap: 12px; max-width: 100%; }
+.start-head__row .k-title { min-width: 0; }
+.start-line { color: var(--muted); font-size: var(--fs-lead); line-height: 1.35; text-wrap: balance; }
+.start-line--icon { display: inline-flex; align-items: center; gap: 8px; font-size: var(--fs-body); }
+.start-line--icon svg { flex: none; color: var(--gold-text); }
+.start-nowrap { white-space: nowrap; }
+.start-globe { flex: none; display: grid; place-items: center; width: var(--icon-circle); height: var(--icon-circle); border-radius: 50%; background: var(--gold-soft); color: var(--gold-text); }
+
+.start-form { display: grid; gap: 16px; margin-top: 24px; text-align: left; }
+.start-actions { display: grid; margin-top: 28px; }
+.start-center { justify-self: center; }
+
+/* the gold button that is "the next thing": one soft glow, resting = glowing */
+.start-glow { box-shadow: var(--shadow-primary), 0 0 0 4px var(--gold-halo); animation: start-glow 1.2s ease-out both; }
+@keyframes start-glow { from { box-shadow: var(--shadow-primary), 0 0 0 0 var(--gold-ring); } }
+
+/* ---------- the travelling logo (plain DOM, see travel.ts) ---------- */
+.start-fly {
+  position: fixed; z-index: 60; pointer-events: none; transform-origin: 50% 50%;
+  transition: transform 0.95s var(--ease-travel), opacity 0.35s ease; will-change: transform;
+}
+.start-fly *, .start-fly *::before, .start-fly *::after { animation: none !important; }
+.start-fly .lr__sparkles { transition: opacity 0.5s ease; }
+.start-fly.is-small .lr__sparkles { opacity: 0; }
+.start-fly.is-gone { opacity: 0; }
+/* while the logo flies in, the heading and the line under it wait, then fade in */
+.start-head { transition: opacity 0.35s ease; }
+.start-landing .start-head { opacity: 0; transition: none; }
+
+/* ---------- language ---------- */
+.start-lang .start-head .k-title { font-size: clamp(26px, 7cqw, 32px); }
+.start-langs { margin-top: 18px; text-align: left; }
+.start-langs .k-langrow__name { font-size: 20px; }
+.start-langs .k-langrow.is-on .k-radio { border-color: var(--gold); background: var(--gold); box-shadow: inset 0 0 0 4px var(--surface); }
+.start-langs.is-chosen .k-langrow.is-on { box-shadow: 0 0 0 4px var(--gold-halo); }
+.start-stick {
+  position: sticky; bottom: 0; z-index: 5; margin: 8px calc(-1 * var(--gutter-r)) calc(-28px - var(--safe-bottom)) calc(-1 * var(--gutter-l));
+  padding: 14px var(--gutter-r) calc(14px + var(--safe-bottom)) var(--gutter-l);
+  background: linear-gradient(to bottom, transparent, var(--bg) 26%);
+}
+
+/* ---------- sign-in ---------- */
+.start-phone .k-input { font-size: 22px; letter-spacing: 0.04em; }
+.start-phone .k-field__prefix { font-size: 20px; }
+.start-or { display: flex; align-items: center; gap: 12px; margin: 24px 0 14px; color: var(--muted); }
+.start-or::before, .start-or::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+.start-alt { display: grid; gap: 12px; }
+.start-g {
+  flex: none; display: inline-grid; place-items: center; width: 30px; height: 30px; border-radius: 50%;
+  background: var(--gold-soft); color: var(--ink); font: 700 16px/1 var(--font-body);
+}
+/* a button with the 30px G keeps the 50px button height (as Sign in with Apple beside it, P-19) */
+.k-btn:has(.start-g:not(.is-big)) { padding-block: 8px; }
+.start-g.is-big { width: 48px; height: 48px; font-size: 24px; background: transparent; }
+.start-g.is-on { background: var(--gold); color: var(--on-gold); }
+.start-g.is-big.is-on { background: transparent; color: var(--on-gold); }
+
+/* ---------- code ---------- */
+.start-otp .k-otp__boxes { justify-content: center; }
+.start-otp .k-field__label { text-align: center; }
+.start-otp .k-otp__box.is-filled { animation: start-pop 0.3s var(--ease) both; }
+@keyframes start-pop { from { transform: scale(0.86); } }
+.start-otp.is-filled .k-otp__box { box-shadow: 0 0 0 3px var(--gold-halo); }
+.start-reading { display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 30px; color: var(--muted); font-size: var(--fs-small); }
+.start-reading .k-turning { color: var(--gold-text); }
+.start-reading__tick { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--gold); color: var(--on-gold); }
+/* iOS QuickType: the number pad covers the lower screen, so the logo steps aside and the page ends above
+   the pad (--pf-keyboard is set by the QuickTypeBar stand-in); Verify stays in view */
+.start-kbd .start-hero { display: none; }
+.start-kbd .start-head { margin-top: 4px; }
+.start-kbd .start-form { margin-top: 14px; gap: 10px; }
+.start-kbd .start-body { padding-bottom: calc(16px + var(--pf-keyboard, 0px)); }
+.start-coderow { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; margin-top: 18px; }
+.start-resend { display: inline-flex; align-items: center; gap: 10px; color: var(--muted); }
+.start-resend__label { font-weight: 600; }
+.start-ring { position: relative; flex: none; display: inline-grid; place-items: center; }
+.start-ring svg { position: absolute; inset: 0; transform: rotate(-90deg); }
+.start-ring__track { fill: none; stroke: var(--line); stroke-width: 3.5; }
+.start-ring__fill { fill: none; stroke: var(--gold); stroke-width: 3.5; stroke-linecap: round; transition: stroke-dashoffset 0.9s linear; }
+.start-ring b { position: relative; font: 700 16px/1 var(--font-body); color: var(--ink); }
+.start-ring__min { font-size: 18px; }
+.start-wait { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 12px; color: var(--muted); }
+.start-wait__sms { display: inline-flex; gap: 4px; }
+.start-wait__sms i { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--gold-soft); color: var(--muted); opacity: 0.55; }
+.start-wait__text { font-weight: 600; color: var(--ink); }
+
+/* ---------- Google (optional) ---------- */
+.start-pair { display: flex; align-items: center; gap: 10px; }
+.start-pair__end {
+  position: relative; display: grid; place-items: center; width: 84px; height: 84px; border-radius: 50%;
+  border: var(--border) dashed var(--line); background: var(--gold-soft); color: var(--muted);
+}
+.start-pair__end.is-on { border: var(--border) solid var(--gold); background: var(--grad-primary); color: var(--on-gold); box-shadow: 0 0 0 5px var(--gold-halo), var(--shadow-primary); }
+.start-pair__link { display: grid; place-items: center; width: 40px; height: 40px; color: var(--muted); opacity: 0.6; }
+.start-pair__link.is-on { color: var(--gold-text); opacity: 1; }
+.start-tick {
+  position: absolute; right: -2px; bottom: -2px; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%;
+  background: var(--surface); color: var(--gold-text); border: var(--border) solid var(--gold);
+}
+.start-linked {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 10px 12px; min-height: 64px; padding: 10px 14px;
+  border: var(--border) solid var(--gold); border-radius: var(--r-card); background: var(--gold-soft);
+}
+.start-linked { flex-wrap: nowrap; }
+/* iOS only: the Apple logo in Apple's own colours (black on light, white on dark), never gold */
+.start-a {
+  flex: none; display: inline-grid; place-items: center; width: 30px; height: 30px; border-radius: 50%;
+  background: var(--apple-btn-bg); color: var(--apple-btn-ink);
+}
+.start-a svg { margin-top: -2px; }
+.start-a.is-big { width: 100%; height: 100%; background: transparent; }
+.start-pair__end.is-apple { border: var(--border) solid var(--apple-btn-bg); background: var(--apple-btn-bg); color: var(--apple-btn-ink); }
+.start-linked__mail { flex: 1; min-width: 0; font-weight: 600; overflow-wrap: anywhere; }
+.start-linked__tick { flex: none; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--gold); color: var(--on-gold); }
+
+/* ---------- consent ---------- */
+/* "I agree" and the full-terms link sit in the same pinned foot as the language list's Continue, so on a short
+   screen the gold button is never under the system keys (the points scroll under the foot) */
+.start-consent__foot { margin-top: 16px; }
+.start-points { list-style: none; margin: 22px 0 0; padding: 0; display: grid; gap: 10px; text-align: left; }
+.start-points li {
+  display: flex; align-items: center; gap: 14px; min-height: 76px; padding: 10px 14px;
+  border: var(--border) solid var(--line); border-radius: var(--r-card); background: var(--surface);
+}
+.start-points__pic {
+  position: relative; flex: none; display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%;
+  background: var(--gold-soft); color: var(--gold-text);
+}
+.start-points__text { min-width: 0; font-size: var(--fs-body); font-weight: 600; line-height: 1.3; }
+.start-points.is-agreed li { border-color: var(--gold); animation: start-pop 0.35s var(--ease) calc(var(--i) * 0.12s) both; }
+.start-points .start-tick { width: 24px; height: 24px; right: -4px; bottom: -4px; }
+.start-terms { display: grid; gap: 14px; padding-bottom: 8px; }
+.start-terms p { display: flex; gap: 12px; align-items: flex-start; }
+.start-terms__pic { flex: none; display: grid; place-items: center; width: var(--icon-circle); height: var(--icon-circle); border-radius: 50%; background: var(--gold-soft); color: var(--gold-text); }
+.start-terms__note { color: var(--muted); font-size: var(--fs-small); }
+
+/* ---------- short phones (a screen 720px tall or less: iPhone SE, Android 320x640; set by src/mock/MockBar.tsx
+   from the phone's screen, which in the apps is the window below the mock bar): the logo steps closer, so sign-in's
+   Send code and the optional Apple/Google buttons, and code's Verify, fit without scrolling ---------- */
+:where(:root[data-fit~="h720"]) .start-hero:not(.start-hero--mandala):not(.start-hero--lang) { min-height: 104px; margin: 0 0 4px; }
+:where(:root[data-fit~="h720"]) .start-form { margin-top: 18px; }
+:where(:root[data-fit~="h720"]) .start-or { margin: 16px 0 10px; }
+:where(:root[data-fit~="h720"]) .start-alt { gap: 10px; }
+/* no line under the boxes (Android before the SMS): the empty line takes no room, so Send again and
+   Change number stay clear of the navigation bar at 320x640 */
+:where(:root[data-fit~="h720"]) .start-reading:empty { min-height: 0; margin-top: -16px; }
+:where(:root[data-fit~="h720"]) .start-coderow { margin-top: 14px; }
+
+/* ---------- very short screens (620px or less: Android 320x640 and iPhone SE with the mock bar showing): the
+   logo shrinks into a small mark, so sign-in's Google button, Welcome's Get started and code's Verify above the
+   QuickType keypad stay in view; consent keeps "I agree" in its pinned foot ---------- */
+:where(:root[data-fit~="h620"]) .start-hero:not(.start-hero--mandala):not(.start-hero--lang) { min-height: 0; margin: 0; }
+:where(:root[data-fit~="h620"]) .start-hero:not(.start-hero--mandala):not(.start-hero--lang) .start-slot { zoom: 0.62; }
+:where(:root[data-fit~="h620"]) .start-form { margin-top: 10px; }
+:where(:root[data-fit~="h620"]) .start-or { margin: 8px 0 6px; }
+:where(:root[data-fit~="h620"]) .start-points { margin-top: 12px; }
+:where(:root[data-fit~="h620"]) .start-coderow { margin-top: 8px; }
+:where(:root[data-fit~="h620"]) .start-kbd .start-head { margin-top: 0; gap: 2px; }
+:where(:root[data-fit~="h620"]) .start-kbd .start-form { margin-top: 8px; gap: 6px; }
+:where(:root[data-fit~="h620"]) .start-kbd .start-reading { min-height: 24px; }
+:where(:root[data-fit~="h620"]) .start-kbd .k-otp__box { height: 52px; }
+
+/* ---------- 320 wide: Send again and Change number keep to one row (same buttons, a little tighter) ---------- */
+@container app (max-width: 359px) {
+  .start-coderow { gap: 8px 6px; }
+  .start-coderow .k-btn { gap: 6px; }
+  .start-coderow .k-btn--small { padding-inline: 12px; }
+  .start-coderow .k-btn--link svg { display: none; }
+  .start-wait__sms { display: none; }
+  .start-wait { flex-wrap: nowrap; }
+  .start-wait__text { min-width: 0; }
+  /* six 48px touch targets in 288px: no gap between the inputs; each draws its box 3px inside its edge
+     (a transparent border band), so the boxes still look apart and every tap target stays 48px */
+  .start-otp .k-otp__boxes { grid-template-columns: repeat(6, minmax(0, 48px)); gap: 0; }
+  .start-otp .k-otp__box { border: 3px solid transparent; background-clip: padding-box; box-shadow: inset 0 0 0 var(--border) var(--field-line); }
+  .start-otp .k-otp__box.is-filled { border-color: transparent; box-shadow: inset 0 0 0 var(--border) var(--gold); }
+  .start-otp.is-filled .k-otp__box { box-shadow: inset 0 0 0 var(--border) var(--gold), inset 0 0 0 4.5px var(--gold-halo); }
+  .start-otp .k-otp__box:focus-visible { border-color: transparent; box-shadow: inset 0 0 0 var(--border) var(--gold), 0 0 0 2px var(--gold-ring); }
+  .start-otp .k-otp.has-error .k-otp__box { border-color: transparent; box-shadow: inset 0 0 0 var(--border) var(--error); }
+}
+
+/* ---------- wide (760px+) ---------- */
+@container app (min-width: 760px) {
+  .start-top { padding-inline: 28px; }
+  .start-body { padding-top: 12px; }
+  .start-body.is-wide { max-width: 760px; }
+  .start-langs .k-langs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .start-stick { margin-inline: 0; padding-inline: 0; }
+  .start-stick .k-btn { max-width: 360px; margin-inline: auto; }
+}
+
+/* ---------- welcome: the reveal's --open-bg surface, the block centred, Get started near the thumb ---------- */
+.start-welcome { background: var(--open-bg); container-type: inline-size; }
+.start-welcome .start-body { padding-bottom: calc(32px + var(--safe-bottom)); }
+.start-welcome__mid { margin-block: auto; padding-block: 12px 24px; }
+.start-welcome__go { margin-top: 0; }
+@container app (min-width: 760px) { .start-welcome__go { width: 100%; max-width: 360px; margin-inline: auto; } }
+/* a very short screen (620px or less): a little less air around the block, so Get started is exactly in view */
+:where(:root[data-fit~="h620"]) .start-welcome__mid { padding-block: 4px 16px; }

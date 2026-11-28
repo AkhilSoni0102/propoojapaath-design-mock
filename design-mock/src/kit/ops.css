@@ -1,0 +1,150 @@
+/* Ops console pieces, ported from reference/PPP_Mock/ops-console/ops-console.css (same tokens, denser),
+   raised to the 15px / 48px floors. Under 760px the side list moves into a sheet (menu button). */
+
+.oc { flex: 1; display: flex; flex-direction: column; min-width: 0; container: app / inline-size; background: var(--bg); color: var(--ink); font-size: 16px; overflow-x: clip; }
+.oc-narrow { display: contents; }
+.oc-wide { display: none; }
+@container app (min-width: 760px) { .oc-narrow { display: none; } .oc-wide { display: contents; } }
+
+.oc-top { position: sticky; top: 0; z-index: 10; display: flex; align-items: center; gap: 10px; min-height: var(--bar-h); padding: 8px var(--gutter-r) 8px var(--gutter-l); border-bottom: 1px solid var(--line); background: var(--bg); }
+@container app (min-width: 760px) { .oc-top { padding-inline: 28px; } }
+.oc-brand { display: flex; align-items: center; gap: 12px; min-height: var(--touch); padding: 4px; border: 0; border-radius: 12px; background: none; color: var(--ink); font-family: var(--font-display); font-size: 20px; line-height: 1.1; cursor: pointer; min-width: 0; }
+.oc-brand__name { overflow-wrap: anywhere; }
+.oc-pill { padding: 3px 10px; border: 1px solid var(--line); border-radius: var(--r-pill); color: var(--muted); font-family: var(--font-body); font-size: var(--fs-min); white-space: nowrap; }
+.oc-pill__short { display: none; }
+@container app (max-width: 420px) {
+  .oc-pill__long { display: none; } .oc-pill__short { display: inline; }
+  .oc-top { gap: 6px; }
+  .oc-brand { gap: 8px; font-size: 18px; }
+  .oc-brand__name { overflow-wrap: normal; white-space: nowrap; }
+  .oc-pill { padding: 2px 8px; }
+}
+
+.oc-frame { flex: 1; display: grid; grid-template-columns: minmax(0, 1fr); min-height: 0; }
+@container app (min-width: 760px) {
+  .oc-frame { grid-template-columns: 260px minmax(0, 1fr); background: linear-gradient(90deg, var(--maroon-deep) 0 260px, transparent 260px); }
+  /* the side list stays under the top bar while a long page scrolls (its own scroll if it is taller) */
+  .oc-frame > .oc-wide > .oc-side { position: sticky; top: var(--bar-h); align-self: start; height: calc(100dvh - var(--bar-h)); overflow-y: auto; overscroll-behavior: contain; }
+}
+.oc-side { display: flex; flex-direction: column; gap: 18px; padding: 18px 14px; background: var(--surface-side); color: var(--maroon-ink); }
+/* dark: the maroon column sits on a near-black page, so its edge is drawn to keep it a column of its own */
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .oc-wide > .oc-side { border-right: var(--border) solid var(--line); } }
+:root[data-theme="dark"] .oc-wide > .oc-side { border-right: var(--border) solid var(--line); }
+.oc-side__group { display: grid; gap: 2px; }
+.oc-side__label { padding: 0 12px 4px; color: var(--maroon-muted); font-size: var(--fs-min); font-weight: 600; }
+.oc-side button { display: flex; align-items: center; gap: 12px; min-height: var(--touch); padding: 8px 12px; border: 0; border-radius: 10px; background: none; color: var(--maroon-muted); text-align: left; cursor: pointer; }
+.oc-side button.is-current { background: var(--maroon-current); color: var(--maroon-ink); }
+@media (hover: hover) { .oc-side button:hover { background: var(--maroon-current); color: var(--maroon-ink); } }
+.oc-side button.is-current { font-weight: 600; }
+.oc-side button:focus-visible { outline: 2px solid var(--maroon-gold); outline-offset: 2px; }
+.oc-side__text { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.oc-count { min-width: 26px; padding: 1px 8px; border-radius: var(--r-pill); background: var(--maroon-gold); color: var(--on-gold); font-size: var(--fs-min); font-weight: 600; text-align: center; }
+.oc-side__foot { margin-top: auto; display: grid; gap: 2px; padding: 0 12px; color: var(--maroon-muted); font-size: var(--fs-min); }
+/* in the menu sheet (drawn in the overlay layer, P-06) the maroon list is a rounded panel inside the sheet */
+.k-sheet .oc-side { margin: 0; border-radius: var(--r-card); }
+
+/* P-30: the main area is its own container ("main"), so two-column pages measure the room they really
+   have (the window minus the side list and padding): the right column comes in from 680px of main width. */
+.oc-main { min-width: 0; padding: 24px var(--gutter-r) 40px var(--gutter-l); container: main / inline-size; }
+@container app (min-width: 760px) { .oc-main { padding: 24px 32px 40px; } }
+.oc-head { display: grid; gap: 6px; margin-bottom: 20px; }
+.oc-head__row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
+.oc-head h1 { font-family: var(--font-display); font-size: 30px; font-weight: 400; line-height: 1.15; }
+.oc-backlink { justify-self: start; display: inline-flex; align-items: center; gap: 6px; min-height: var(--touch); padding: 4px 0; border: 0; background: none; color: var(--muted); font-weight: 600; cursor: pointer; }
+.oc-muted { color: var(--muted); }
+
+.oc-card { padding: 18px 20px; border: var(--border) solid var(--line); border-radius: var(--r-card); background: var(--surface); }
+.oc-card h2 { margin: 0 0 12px; font-family: var(--font-display); font-size: 20px; font-weight: 400; }
+.oc-card h3 { margin: 18px 0 8px; font-size: var(--fs-min); font-weight: 600; color: var(--muted); }
+.oc-row { display: flex; flex-wrap: wrap; gap: 8px; }
+.oc-grid { display: grid; gap: 14px; }
+.oc-cols { display: grid; gap: 14px; align-items: start; }
+@container main (min-width: 680px) { .oc-cols { grid-template-columns: minmax(0, 1.5fr) minmax(300px, 1fr); } }
+
+.oc-input { width: 100%; min-height: var(--touch); padding: 8px 12px; border: var(--border) solid var(--line); border-radius: 10px; background: var(--field); color: var(--ink); }
+.oc-input--area { min-height: 110px; resize: vertical; }
+.oc-input:focus-visible { outline: none; border-color: var(--gold); box-shadow: 0 0 0 3px var(--gold-ring); }
+.oc-field { display: grid; gap: 5px; font-weight: 600; }
+.oc-field .oc-input { font-weight: 400; }
+.oc-error { color: var(--error); font-size: var(--fs-min); font-weight: 600; }
+.oc-fieldset { display: grid; gap: 4px; margin: 0; padding: 12px 16px; border: var(--border) solid var(--line); border-radius: 12px; }
+.oc-fieldset legend { padding: 0 6px; color: var(--muted); font-weight: 600; }
+.oc-check { display: flex; align-items: center; gap: 10px; min-height: var(--touch); cursor: pointer; }
+.oc-check input { width: 22px; height: 22px; accent-color: var(--gold); }
+
+.oc-note { display: flex; gap: 10px; padding: 10px 14px; border-radius: 10px; background: var(--gold-soft); }
+.oc-note svg { flex: none; margin-top: 2px; }
+
+.oc-tablewrap { container: table / inline-size; overflow-x: auto; border: var(--border) solid var(--line); border-radius: var(--r-card); background: var(--surface); }
+.oc-tablewrap.is-plain { border: 0; border-radius: 0; background: none; }
+.oc-table { width: 100%; border-collapse: collapse; }
+.oc-table th { padding: 11px 16px; border-bottom: var(--border) solid var(--line); color: var(--muted); font-size: var(--fs-min); font-weight: 600; text-align: left; white-space: nowrap; }
+.oc-table td { padding: 11px 16px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+.oc-table tr:last-child td { border-bottom: 0; }
+.oc-table .k-badge { white-space: nowrap; }
+@media (hover: hover) { .oc-table tbody tr:hover { background: var(--row-hover); } }
+.oc-table tr.is-link { cursor: pointer; }
+.oc-table--plain th, .oc-table--plain td { padding-inline: 0 14px; }
+/* a narrow card (a phone, or the tab column beside the review checklist): each row stacks, so no
+   column is cut off and nothing scrolls sideways. The first cell is the row's title; each other
+   cell sits under its column name. Only the kit Table stacks (.oc-table--stack); a hand-built matrix keeps its
+   columns and scrolls inside its card. */
+@container table (max-width: 539.98px) {
+  .oc-table--stack, .oc-table--stack tbody, .oc-table--stack tr, .oc-table--stack td { display: block; }
+  .oc-table--stack thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .oc-table--stack tr { display: grid; gap: 8px; padding: 14px 16px; border-bottom: 1px solid var(--line); }
+  .oc-table--stack tr:last-child { border-bottom: 0; }
+  .oc-table--stack td, .oc-table--stack.oc-table--plain td { padding: 0; border: 0; text-align: left !important; }
+  .oc-table--stack td + td { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 12px; }
+  .oc-table--stack td + td[data-label]::before { content: attr(data-label); color: var(--muted); font-size: var(--fs-min); font-weight: 600; }
+  .oc-table--stack td + td:not([data-label]) { justify-content: flex-start; }
+  .oc-table--stack td:empty { display: none; }
+  .oc-table--stack.oc-table--plain tr { padding-inline: 0; }
+}
+
+.oc-tabs { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 12px; }
+.oc-tabs button { display: inline-flex; align-items: center; gap: 8px; min-height: var(--touch); padding: 8px 16px; border: var(--border) solid transparent; border-radius: var(--r-pill); background: none; color: var(--muted); font-weight: 600; cursor: pointer; }
+.oc-tabs button[aria-selected="true"] { border-color: var(--gold); background: var(--gold-soft); color: var(--ink); }
+.oc-tabs .oc-count { background: var(--gold); }
+
+.oc-tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 14px; margin-bottom: 14px; }
+.oc-tile { display: grid; gap: 2px; justify-items: start; padding: 18px 20px; border: var(--border) solid var(--line); border-radius: var(--r-card); background: var(--surface); color: var(--ink); text-align: left; }
+.oc-tile .k-iconcircle { margin-bottom: 6px; }
+.oc-tile__label, .oc-tile small { color: var(--muted); }
+.oc-tile small { font-size: var(--fs-min); }
+.oc-tile strong { font-family: var(--font-display); font-size: 40px; font-weight: 400; line-height: 1.1; overflow-wrap: anywhere; }
+.oc-tile.is-link { cursor: pointer; }
+@media (hover: hover) { .oc-tile.is-link:hover { border-color: var(--gold); } }
+
+.oc-bars { display: grid; gap: 2px; }
+.oc-bars button, .oc-bars__row { display: grid; grid-template-columns: minmax(110px, 170px) minmax(0, 1fr) auto; align-items: center; gap: 12px; width: 100%; min-height: var(--touch); padding: 6px 8px; border: 0; border-radius: 8px; background: none; color: var(--ink); text-align: left; }
+.oc-bars button { cursor: pointer; }
+@media (hover: hover) { .oc-bars button:hover { background: var(--gold-soft); } }
+.oc-bars i { height: 8px; border-radius: var(--r-pill); background: var(--gold-soft); overflow: hidden; }
+.oc-bars b { display: block; height: 100%; border-radius: inherit; background: var(--muted); }
+.oc-bars b.is-good { background: var(--done); }
+.oc-bars b.is-waiting { background: var(--gold); }
+.oc-bars b.is-attention { background: var(--error); }
+.oc-bars strong { text-align: right; font-variant-numeric: tabular-nums; }
+.oc-bars__label { overflow-wrap: anywhere; }
+
+.oc-history { display: grid; gap: 14px; }
+.oc-history li { display: grid; gap: 4px; justify-items: start; }
+.oc-history__when { color: var(--muted); font-size: var(--fs-min); }
+.oc-history__what { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+
+.oc-empty { display: grid; justify-items: center; gap: 10px; padding: 40px 16px; border: var(--border) dashed var(--line); border-radius: var(--r-card); color: var(--muted); text-align: center; }
+.oc-empty strong { color: var(--ink); font-size: var(--fs-lead); }
+.oc-empty p { max-width: 44ch; }
+
+.oc-decision { display: grid; gap: 12px; }
+.oc-decision h2 { margin: 0; }
+
+/* sticky under the console top bar (itself sticky at top: 0, var(--bar-h) tall) */
+.oc-helping { position: sticky; top: var(--bar-h); z-index: 9; display: flex; align-items: center; gap: 12px; padding: 8px var(--gutter-r) 8px var(--gutter-l); background: var(--helping-strip); color: var(--on-gold); font-weight: 600; }
+.oc-helping .k-btn { border-color: var(--on-gold); background: transparent; color: var(--on-gold); }
+
+.oc-gate { flex: 1; display: grid; justify-items: center; align-content: center; gap: 10px; padding: 40px var(--gutter-r) 40px var(--gutter-l); text-align: center; }
+.oc-gate h1 { font-family: var(--font-display); font-size: 30px; font-weight: 400; }
+.oc-gate p { max-width: 44ch; color: var(--muted); }
+.oc-gateform { display: grid; gap: 14px; width: min(100%, 380px); margin-top: 14px; padding: 22px; border: var(--border) solid var(--line); border-radius: 18px; background: var(--surface); text-align: left; }

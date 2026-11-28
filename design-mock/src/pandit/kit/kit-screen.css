@@ -1,0 +1,36 @@
+/* Layout of the #kit page only. */
+.kit { display: grid; gap: 34px; }
+/* a bare screen draws everything itself: in the apps it starts below the status bar and ends above the nav bar */
+.k-page.kit { padding-top: calc(16px + var(--safe-top)); padding-bottom: calc(32px + var(--safe-bottom)); }
+.kit-head { display: flex; align-items: center; gap: 18px; }
+.kit-sec { display: grid; gap: 14px; }
+.kit-sec__body { display: grid; gap: 16px; min-width: 0; }
+.kit-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.kit-row--top { align-items: flex-start; }
+.kit-col { display: grid; gap: 14px; }
+.kit-grid2 { display: grid; gap: 14px; grid-template-columns: minmax(0, 1fr); }
+.kit-grid3 { display: grid; gap: 12px; grid-template-columns: minmax(0, 1fr); }
+@container app (min-width: 760px) {
+  .kit-grid2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .kit-grid3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+.kit-demo { display: grid; gap: 6px; justify-items: center; min-width: 0; }
+.kit-demo__stage { display: grid; place-items: center; width: 100%; min-height: 60px; }
+.kit-demo__label { color: var(--muted); font-size: var(--fs-min); text-align: center; overflow-wrap: anywhere; }
+.kit-demo--frame { position: relative; width: 100%; border: var(--border) dashed var(--line); border-radius: var(--r-card); overflow: hidden; }
+.kit-demo--reveal .kit-demo__stage { display: flex; min-height: 420px; }
+.kit-demo--reveal .k-reveal { min-height: 420px; }
+.kit-gold { color: var(--gold); }
+.kit-banner-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+.kit-clock { display: flex; align-items: center; gap: 6px; }
+.kit-art { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 12px; }
+.kit-icons { display: grid; grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); gap: 10px; }
+.kit-icons span { display: grid; justify-items: center; gap: 4px; padding: 8px 4px; border: 1px solid var(--line); border-radius: 12px; }
+.kit-icons small { color: var(--muted); font-size: var(--fs-min); overflow-wrap: anywhere; text-align: center; }
+.kit-shellbox { display: flex; flex-direction: column; min-height: 0; background: var(--bg); }
+.kit-shellbox__body { padding: 16px; }
+.kit-opsbox { background: var(--bg); }
+.kit-opsbox__frame { display: grid; grid-template-columns: minmax(0, 1fr); }
+@container app (min-width: 900px) { .kit-opsbox__frame { grid-template-columns: 250px minmax(0, 1fr); } }
+.kit-cam-name { font-family: var(--font-display); font-size: clamp(22px, 6cqw, 30px); line-height: 1.2; color: var(--camera-ink); }
+.kit-cam-count { font-family: var(--font-display); font-size: 64px; line-height: 1; color: var(--maroon-gold); }
